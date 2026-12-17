@@ -33,11 +33,12 @@ The products are intended to be developed and released one at a time. Work on th
 ```text
 one5systems-website/
 ├── assets/
-│   └── one5-logo.webp
+│   ├── one5-logo.webp
+│   └── one5-favicon.webp
 ├── index.html
 ├── styles.css
 ├── 404.html
-├── favicon.svg
+├── favicon.svg  (legacy file; not referenced by the page)
 ├── robots.txt
 ├── sitemap.xml
 ├── vercel.json
@@ -95,7 +96,8 @@ The marketing website is static and does not currently need Supabase. A separate
 - Descriptive page title and meta description.
 - Canonical URL currently points to the Vercel preview domain and must be changed when a custom domain is selected.
 - Open Graph and X/Twitter summary metadata.
-- SVG favicon.
+- PNG/WebP-compatible favicon reference using `assets/one5-favicon.webp`.
+- Original full logo artwork in `assets/one5-logo.webp`, used in the header and footer; the supplied white background is retained.
 - `robots.txt` and an XML sitemap, both currently referencing the Vercel preview domain.
 - Baseline Vercel response headers: content-type sniffing protection, clickjacking protection, referrer policy, and disabled camera/microphone/location permissions.
 
