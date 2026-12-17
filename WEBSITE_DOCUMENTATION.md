@@ -223,3 +223,17 @@ The five dedicated product pages now include detailed proposed product scope cov
 - **Booking & Appointments:** public booking pages, service catalogue, availability, calendars, staff/resources, customer booking journey, booking rules, reminders, cancellations, waitlists, possible payments, attendance and utilisation reporting.
 
 All detailed feature lists are explicitly presented as proposed direction, not live functionality, confirmed launch commitments, or plan entitlements. Future enhancements are subject to customer demand, security, reliability, implementation complexity and operating cost. The five products remain independent offerings, not a required bundle.
+
+
+## Functional specification documents
+
+A `specifications/` directory now contains a specification index and one detailed Markdown functional baseline per product:
+
+- `specifications/README.md`
+- `specifications/workflow-approvals-functional-spec.md`
+- `specifications/helpdesk-support-functional-spec.md`
+- `specifications/field-service-functional-spec.md`
+- `specifications/inventory-orders-functional-spec.md`
+- `specifications/booking-appointments-functional-spec.md`
+
+Each product detail page links to its matching specification. The documents cover proposed navigation/screens, data fields, lifecycle statuses, user actions, role/permission models, notification events, reports, security and reliability requirements, acceptance criteria and exclusions. They remain planning baselines and must be validated before implementation.
