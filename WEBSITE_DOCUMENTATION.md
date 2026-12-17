@@ -106,7 +106,7 @@ The FAQ page groups current answers into company information, products and roadm
 
 ## Customer and policy information
 
-The website includes separate information pages for customer support, subscription and billing expectations, and cookies. General enquiries can be made through the published email, telephone and WhatsApp channels; dedicated product support, live chat, guaranteed response times and a support SLA have not been launched. Pricing tiers are illustrative planning directions, not confirmed feature entitlements. These pages describe the current pre-launch state and do not represent an active checkout or paid subscription. Privacy and service terms remain publication placeholders pending review of the actual operating entity, providers, product data practices and commercial terms.
+The website includes separate information pages for customer support, subscription and billing expectations, and cookies. General enquiries can be made through the published email, telephone and WhatsApp channels; dedicated product support, live chat, guaranteed response times and a support SLA have not been launched. Public list prices and annual totals have been approved for launch planning. Workflow & Approvals has a defined package entitlement model; detailed feature inclusions and capacity allowances for the other four products will be published before subscriptions open. These pages describe the current pre-launch state and do not represent an active checkout or paid subscription. Privacy, cookie and subscription information describe the current pre-launch website. Terms and Privacy require final legal review and confirmation of the contracting entity, address, jurisdiction, providers, product data practices and commercial terms before customer accounts or payments open.
 
 ## Main page sections
 
@@ -148,6 +148,16 @@ The marketing website is static and does not currently need Supabase. A separate
 - Original full logo artwork in `assets/one5-logo.webp`, used in the header and footer; the supplied white background is retained.
 - `robots.txt` and an XML sitemap, both currently referencing the Vercel preview domain.
 - Baseline Vercel response headers: content-type sniffing protection, clickjacking protection, referrer policy, and disabled camera/microphone/location permissions.
+
+## Final acceptance checklist
+
+- Confirm the latest production deployment and verify all public routes return the expected page.
+- Test responsive layouts at desktop, tablet and narrow mobile widths.
+- Complete keyboard-only navigation and screen-reader review.
+- Verify contact forms and all external contact links in a real browser.
+- Confirm legal contracting entity, registered/business address and governing jurisdiction before commercial launch.
+- Update canonical URLs, Open Graph URLs, sitemap and robots sitemap reference only after a custom domain is approved.
+- Confirm no product is described as available before its release and no unapproved feature allowance, usage limit, SLA or billing policy is promised.
 
 ## Accessibility
 
