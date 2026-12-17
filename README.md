@@ -20,7 +20,8 @@ A lightweight static website built with semantic HTML and CSS. No database, appl
 - `products.html` and `products/` — product catalogue and individual product pages
 - `pricing.html` — subscription framework and pricing information
 - `solutions.html`, `about.html`, `resources.html`, `contact.html`, `faq.html`
-- `privacy.html` and `terms.html` — pre-launch policy information
+- `customer-support.html`, `subscription-billing.html`, and `cookie-policy.html` — pre-launch customer and policy information
+- `privacy.html` and `terms.html` — pre-launch legal information requiring final review before commercial launch
 - `styles.css` — visual system and responsive layouts
 - `assets/one5-logo.webp` — original full ONE5 Systems logo for the header and footer
 - `assets/one5-favicon.webp` — square ONE5 brand mark used as the browser favicon
@@ -38,6 +39,14 @@ A lightweight static website built with semantic HTML and CSS. No database, appl
 5. Booking & Appointments — coming soon.
 
 Each product is intended to be an independent offering, developed sequentially.
+
+## Commercial status
+
+- Approved public list prices and annual totals are published on `pricing.html`.
+- Workflow & Approvals has a defined package entitlement model in `PRICING_AND_PACKAGES.md`.
+- Detailed feature inclusions and capacity allowances for the other four products remain to be confirmed and will be published before subscriptions open.
+- The website is informational only: customer accounts, checkout and paid subscriptions are not open.
+- No product should be described as generally available until it has actually launched.
 
 ## Local preview
 
