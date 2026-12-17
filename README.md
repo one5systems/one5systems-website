@@ -16,8 +16,8 @@ A lightweight static website built with semantic HTML and CSS. No database, appl
 
 - `index.html` — corporate landing page
 - `styles.css` — visual system and responsive layouts
-- `assets/` — brand assets
-- `favicon.svg` — browser icon
+- `assets/one5-logo.webp` — original full ONE5 Systems logo for the header and footer
+- `assets/one5-favicon.webp` — square ONE5 brand mark used as the browser favicon
 - `404.html` — branded not-found page
 - `robots.txt` and `sitemap.xml` — crawler discovery
 - `vercel.json` — baseline security headers
