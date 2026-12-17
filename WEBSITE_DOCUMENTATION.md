@@ -186,3 +186,20 @@ Public contact details:
 - [ ] Replace the temporary Vercel canonical, sitemap and robots URLs after a domain is selected.
 
 This document describes the website implementation and intended deployment configuration. Update it when the source structure, product lineup, hosting configuration, or public URL changes.
+
+## Technical source audit — 17 December 2026
+
+The following source-level checks were completed against the GitHub `main` branch:
+
+- All 18 indexable HTML pages have a page title, meta description, canonical URL, Open Graph title/description/URL, and X/Twitter summary metadata.
+- The homepage and all 17 secondary pages include a Home navigation link, including the five product detail pages.
+- The five homepage product cards now link to their corresponding dedicated product detail pages rather than opening pre-filled email drafts.
+- Local navigation, stylesheet, favicon and logo references were reviewed against the repository file structure; no missing local target was identified in the reviewed pages.
+- The XML sitemap lists the 18 intended public pages, including the five product detail pages and the customer information pages. The 404 page is correctly excluded.
+- `robots.txt` points to the current Vercel preview sitemap. Canonical URLs and social-sharing URLs remain on the preview domain until a custom domain is selected.
+- Responsive breakpoints, keyboard focus styling, skip links, semantic landmarks and reduced-motion rules are present in the source CSS/HTML.
+- The public contact details were checked for consistency. The private account-registration Gmail address was not found in the public HTML pages reviewed.
+
+**Not yet independently verified:** the latest Vercel deployment status and live HTTP response headers, actual visual rendering at desktop/tablet/mobile widths, keyboard-only and screen-reader behavior, and real-device image/font loading. The Vercel dashboard must be checked while signed in to the separate ONE5 Systems account. A live URL fetch from this audit environment was unavailable, so this document does not claim that the latest commits are already deployed.
+
+Privacy and Terms remain pre-launch legal drafts and still require review before commercial launch or collection of customer data.
