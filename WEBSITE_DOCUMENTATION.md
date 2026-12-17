@@ -82,6 +82,21 @@ The current design uses an editorial, expressive visual style with:
 
 Each of the five products has a dedicated detail page under `products/`. Pages describe the intended product direction and clearly label products that are not yet available. The primary navigation, including the Home link, is consistent across the product pages.
 
+
+## Solutions and resources
+
+The Solutions page describes five operational problem areas mapped to the independent product portfolio: internal requests and approvals, customer support, field service, inventory and orders, and appointments. It includes illustrative examples for professional services, retail and online services, installation and maintenance, inventory-led businesses, and time-based services. These are use-case examples, not customer case studies, testimonials, measured outcomes, or claims of deployed results.
+
+The Resources page includes practical, product-independent planning guides covering:
+- Mapping a workflow before automating it.
+- Establishing a consistent customer support process.
+- Preparing a reliable field service visit.
+- Improving inventory record discipline.
+- Reducing appointment scheduling friction.
+- Evaluating business software before purchase.
+
+Each guide links to the relevant product information where appropriate. Product-specific help documentation will be added as each product approaches release. The pages distinguish current guidance from future product functionality and do not imply that unreleased features are available.
+
 ## Customer and policy information
 
 The website includes separate information pages for customer support, subscription and billing expectations, and cookies. These pages describe the current pre-launch state; they do not represent an active checkout, paid subscription, product support SLA, or final legal advice. Privacy and service terms remain publication placeholders pending review of the actual operating entity, providers, product data practices and commercial terms.
