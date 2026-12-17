@@ -42,6 +42,9 @@ one5systems-website/
 ├── about.html
 ├── resources.html
 ├── contact.html
+├── customer-support.html
+├── subscription-billing.html
+├── cookie-policy.html
 ├── faq.html
 ├── privacy.html
 ├── terms.html
@@ -78,6 +81,10 @@ The current design uses an editorial, expressive visual style with:
 ## Product detail pages
 
 Each of the five products has a dedicated detail page under `products/`. Pages describe the intended product direction and clearly label products that are not yet available. The primary navigation, including the Home link, is consistent across the product pages.
+
+## Customer and policy information
+
+The website includes separate information pages for customer support, subscription and billing expectations, and cookies. These pages describe the current pre-launch state; they do not represent an active checkout, paid subscription, product support SLA, or final legal advice. Privacy and service terms remain publication placeholders pending review of the actual operating entity, providers, product data practices and commercial terms.
 
 ## Main page sections
 
