@@ -2,8 +2,8 @@
 
 **Document status:** Proposed functional baseline  
 **Product position:** Product 01 — first in development  
-**Initial operating model:** Single owner workspace; extensible architecture for later multi-user roles  
-**Commercial status:** Not available for purchase; this document does not define final plan entitlements.
+**Initial operating model:** One private workspace per subscription, with owner-managed members and role-based access  
+**Commercial status:** Planned launch packages are defined in `/pricing.html`; applications are not yet available for purchase.
 
 ## 1. Product objective
 
@@ -92,15 +92,14 @@ Status transitions must be controlled by the workflow. A request must not become
 
 ## 6. Permissions model
 
-### Initial owner
-The first release is planned for one authenticated owner. The owner can configure workflows, create and review requests, view workspace records, manage settings and export data.
+### Commercial launch roles
+The paid launch must support multiple authenticated members in one private workspace. The owner controls invitations, role assignment and seat removal. The owner counts toward the plan's member allowance.
+- **Owner:** full workspace control, billing authority, member management and all request actions.
+- **Workspace Admin:** manage members and workspace configuration on Professional and Business plans; cannot transfer ownership or alter billing ownership.
+- **Requester/Member:** create and track requests within workspace permissions.
+- **Approver:** review only requests assigned to them and act within the configured approval stage.
 
-### Later role model (not assumed for first release)
-- **Requester:** create and view own requests; respond to returns.
-- **Reviewer:** view assigned requests; approve, reject or return within authority.
-- **Workflow administrator:** configure forms, stages and routing.
-- **Workspace owner:** manage users, settings, data exports and retention.
-- **Read-only auditor:** view authorised records and history without changing them.
+Role permissions must be enforced server-side. No public workspace directory or unrestricted self-service joining.
 
 Permission checks must be enforced server-side, not only by hiding buttons in the interface. A user must not approve a request outside their assigned stage or authority.
 
@@ -140,7 +139,32 @@ Reports must define their time zone, date range and calculation method. Do not i
 - Prevent duplicate submissions from accidental repeated clicks.
 - Use transactional updates for approval stage changes so two simultaneous actions cannot create contradictory outcomes.
 
-## 10. Acceptance criteria
+## 10. Commercial entitlements and quota enforcement
+
+The application must enforce the public Workflow & Approvals price-book limits on the server and database-backed operations. Limits are per workspace and subscription billing cycle:
+
+| Entitlement | Starter | Professional | Business |
+|---|---:|---:|---:|
+| Monthly list price | $12 | $29 | $59 |
+| Annual prepaid price | $120 | $290 | $590 |
+| Active members (owner included) | 3 | 10 | 25 |
+| Active workflows | 5 | 20 | 50 |
+| Submitted requests per billing cycle | 100 | 1,000 | 5,000 |
+| Sequential approval stages per workflow | 1 | 3 | 5 |
+| Workspaces | 1 | 1 | 1 |
+
+Rules:
+- Count the owner as one active member. Pending invitations do not consume a seat until accepted; invitation acceptance must lock/check capacity transactionally to prevent races.
+- Count active members only; revoked members do not consume a seat. Do not silently remove members when a subscription changes.
+- Count active workflows only. Deactivating a workflow frees an active-workflow slot but does not alter existing request snapshots/history.
+- Count successfully submitted requests, not drafts, against the cycle allowance. Failed validation and duplicate retries must not consume additional quota.
+- The billing period is the subscription's authoritative period, not the user's local calendar month. Trials use the same plan entitlements but must have a clear cycle/quota start date.
+- Enforce limits in trusted server-side operations and database transactions; never rely on disabled UI controls or client-supplied plan values.
+- At a limit, preserve read/export access and existing records. Block only the action that would exceed the entitlement and explain the limit and reset/upgrade path. Never delete or mutate customer data because of a plan change.
+- Downgrades take effect at the next paid period unless a clearly disclosed policy is approved; if existing usage exceeds the lower tier, prevent new over-limit additions while preserving existing records.
+- Enterprise entitlements are individually configured and must not be assumed from Business limits.
+
+## 11. Acceptance criteria
 
 1. The owner can create and save each initial request type as a draft.
 2. Required fields are validated before submission.
@@ -155,6 +179,6 @@ Reports must define their time zone, date range and calculation method. Do not i
 11. Keyboard navigation, responsive layouts, readable validation errors and accessible labels are tested.
 12. Backup/restore and attachment access controls are tested before production release.
 
-## 11. Explicit exclusions until separately approved
+## 12. Explicit exclusions until separately approved
 
 No payment execution, payroll processing, legally binding e-signature, accounting ledger, public API, AI approval decisions, complex BPMN engine or multi-tenant enterprise administration is implied by this baseline.
