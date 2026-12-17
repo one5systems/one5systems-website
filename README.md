@@ -15,6 +15,10 @@ The official marketing website for ONE5 Systems and its five independent SaaS pr
 A lightweight static website built with semantic HTML and CSS. No database, application server, build step, or environment variables are required.
 
 - `index.html` — corporate landing page
+- `products.html` and `products/` — product catalogue and individual product pages
+- `pricing.html` — subscription framework and pricing information
+- `solutions.html`, `about.html`, `resources.html`, `contact.html`, `faq.html`
+- `privacy.html` and `terms.html` — pre-launch policy information
 - `styles.css` — visual system and responsive layouts
 - `assets/one5-logo.webp` — original full ONE5 Systems logo for the header and footer
 - `assets/one5-favicon.webp` — square ONE5 brand mark used as the browser favicon
