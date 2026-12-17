@@ -237,3 +237,10 @@ A `specifications/` directory now contains a specification index and one detaile
 - `specifications/booking-appointments-functional-spec.md`
 
 Each product detail page links to its matching specification. The documents cover proposed navigation/screens, data fields, lifecycle statuses, user actions, role/permission models, notification events, reports, security and reliability requirements, acceptance criteria and exclusions. They remain planning baselines and must be validated before implementation.
+
+
+## Shared SaaS architecture baseline
+
+The repository now includes [ARCHITECTURE.md](ARCHITECTURE.md), a proposed shared engineering baseline for all five independent products. It covers product isolation and deployment, authentication/workspaces, database migrations and integrity, RLS authorization, file storage, notifications, business audit history, diagnostic logs, security, backups and recovery, separate subscriptions and entitlements, accessibility, testing, deployment/release practices, cost controls, product data boundaries, unresolved decisions, and the staged implementation sequence.
+
+The architecture is a planning document, not evidence that these controls or services have been implemented. Review and approve it alongside the product functional specifications before creating the first product's dedicated infrastructure.
