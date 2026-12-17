@@ -106,7 +106,7 @@ The FAQ page groups current answers into company information, products and roadm
 
 ## Customer and policy information
 
-The website includes separate information pages for customer support, subscription and billing expectations, and cookies. These pages describe the current pre-launch state; they do not represent an active checkout, paid subscription, product support SLA, or final legal advice. Privacy and service terms remain publication placeholders pending review of the actual operating entity, providers, product data practices and commercial terms.
+The website includes separate information pages for customer support, subscription and billing expectations, and cookies. General enquiries can be made through the published email, telephone and WhatsApp channels; dedicated product support, live chat, guaranteed response times and a support SLA have not been launched. Pricing tiers are illustrative planning directions, not confirmed feature entitlements. These pages describe the current pre-launch state and do not represent an active checkout or paid subscription. Privacy and service terms remain publication placeholders pending review of the actual operating entity, providers, product data practices and commercial terms.
 
 ## Main page sections
 
