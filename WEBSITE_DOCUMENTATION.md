@@ -203,3 +203,10 @@ The following source-level checks were completed against the GitHub `main` branc
 **Not yet independently verified:** the latest Vercel deployment status and live HTTP response headers, actual visual rendering at desktop/tablet/mobile widths, keyboard-only and screen-reader behavior, and real-device image/font loading. The Vercel dashboard must be checked while signed in to the separate ONE5 Systems account. A live URL fetch from this audit environment was unavailable, so this document does not claim that the latest commits are already deployed.
 
 Privacy and Terms remain pre-launch legal drafts and still require review before commercial launch or collection of customer data.
+
+
+## Final error-page QA
+
+- The custom `404.html` page uses the approved WebP favicon asset.
+- The 404 page includes `noindex,follow` so it is not indexed as a standard content page.
+- The 404 page remains excluded from the XML sitemap.
