@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 512 512">
+  <defs>
+    <filter id="remove-white" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  -2.55 0 0 0 2.55"/>
+    </filter>
+  </defs>
+  <image x="0" y="0" width="512" height="512" preserveAspectRatio="none" href="one5-favicon.webp" xlink:href="one5-favicon.webp" filter="url(#remove-white)"/>
+</svg>
