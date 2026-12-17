@@ -1,8 +1,8 @@
 # Workflow & Approvals — Database Design and Migration Plan
 
-**Status:** Proposed design for review; not implemented.  
+**Status:** Revised design aligned with the ONE5 launch price book; planning only, not implemented.  
 **Product:** ONE5 Systems Workflow & Approvals  
-**Release target:** Single-owner, single-workspace MVP  
+**Release target:** Multi-user, single-workspace commercial release  
 **Purpose:** Define a conservative PostgreSQL/Supabase data model, constraints, access policies, migration order, and verification plan before any project or application is created.
 
 ## 1. Design principles
@@ -30,9 +30,9 @@
 | `request_decisions` | Immutable approve/reject/return decision history | Yes |
 | `tasks` | Follow-up and assigned work tied to requests | Yes |
 | `activity_events` | Append-only history of important actions | Yes |
-| `request_attachments` | Private uploaded file metadata | Optional in initial migration |
+| `request_attachments` | Private uploaded file metadata | Optional in initial migration |\n| `workspace_subscriptions` | Product plan, billing state and server-enforced entitlements | Yes before paid launch |
 
-For MVP, every owned row must be attributable to the authenticated owner/workspace. If membership is not needed for first release, avoid adding a complex role model prematurely; workspace ownership can be the sole authorization source. Future multi-user support requires a deliberate RLS and schema migration.
+Every workspace-owned row must be attributable to the workspace and authenticated actor. The commercial release requires workspace membership and role-based access from the start because the published packages include multiple users. Workspace ownership remains the ultimate authority; membership and subscription entitlements are separate checks.
 
 ## 3. Proposed schema
 
@@ -47,7 +47,7 @@ The following is a design outline, not production SQL. Exact migration SQL must 
 - `updated_at timestamptz not null default now()`
 - Unique owner constraint if MVP guarantees one workspace per owner.
 
-### request_types
+### workspace_members\n- `id uuid primary key`\n- `workspace_id uuid not null references workspaces(id) on delete restrict`\n- `user_id uuid references auth.users(id) on delete restrict` — null until invitation accepted\n- `email text not null` — normalized for invitation matching; minimise exposure in member listings\n- `role text not null` — owner, admin, requester, approver, member\n- `status text not null` — invited, active, revoked\n- `invitation_token_hash text` — store only a cryptographic hash; never store raw invitation tokens\n- `invitation_expires_at timestamptz`\n- `joined_at timestamptz`\n- `created_at timestamptz not null default now()`\n- Unique active membership per `(workspace_id, user_id)` and safe invitation uniqueness. Enforce plan seat limits transactionally when invitations are accepted. The owner membership is created during workspace bootstrap and cannot be removed while it owns the workspace.\n\n### request_types
 - `id uuid primary key`
 - `workspace_id uuid not null references workspaces(id) on delete restrict`
 - `code text not null` — controlled values: purchase, expense, leave, document, general
@@ -125,7 +125,7 @@ The following is a design outline, not production SQL. Exact migration SQL must 
 - `completed_at timestamptz`
 - `created_at timestamptz not null default now()`
 - `updated_at timestamptz not null default now()`
-- MVP task owner/assignee is the workspace owner; future assignment to other users requires membership.
+- `assignee_user_id uuid references auth.users(id) on delete restrict` for assignment to active workspace members. Assignment must be role-checked and workspace-scoped.
 
 ### activity_events
 - `id uuid primary key`
@@ -139,7 +139,7 @@ The following is a design outline, not production SQL. Exact migration SQL must 
 - `created_at timestamptz not null default now()`
 - App role must not update/delete event rows. Use database functions or trusted server-side code for writes where clients could forge audit history. Never put secrets or full sensitive form payloads in metadata.
 
-### request_attachments (if enabled)
+### workspace_subscriptions\n- `id uuid primary key`\n- `workspace_id uuid not null references workspaces(id) on delete restrict`\n- `product_key text not null default 'workflow_approvals'`\n- `plan_key text not null` — starter, professional, business, enterprise\n- `status text not null` — trialing, active, past_due, cancelled, expired\n- `billing_interval text not null` — monthly, annual\n- `current_period_start timestamptz`\n- `current_period_end timestamptz`\n- `trial_ends_at timestamptz`\n- `provider_name text`\n- `provider_customer_id text`\n- `provider_subscription_id text`\n- `entitlements jsonb not null` — server-managed snapshot of approved limits (members, active workflows, monthly requests, approval stages); never trust a browser-supplied value\n- `created_at timestamptz not null default now()`\n- `updated_at timestamptz not null default now()`\n- No payment card number, CVV, access token or provider secret is stored in this table. Provider webhook events must be signature-verified and idempotent.\n\n### request_attachments (if enabled)
 - `id uuid primary key`
 - `workspace_id uuid not null references workspaces(id) on delete restrict`
 - `request_id uuid not null references requests(id) on delete restrict`
@@ -178,12 +178,12 @@ Create indexes only for real query paths and foreign-key joins:
 ## 6. RLS and authorization outline
 
 - Enable RLS on every table containing workspace or user data; default-deny access.
-- A signed-in user may read/update a workspace only if they are its owner.
-- Child-row access must be tied to a workspace owned by the authenticated user and, where relevant, verified against the parent row's workspace.
+- A signed-in user may read workspace data only through active membership; owner/admin privileges are checked separately for management actions.
+- Child-row access must be tied to a workspace where the authenticated user has active membership and, where relevant, verified against the parent row's workspace.
 - Do not trust a client-supplied `workspace_id`, `created_by`, `decision_by`, or audit actor. Derive the user from `auth.uid()` in policies/trusted database functions.
 - Restrict status transitions and decision insertion to controlled operations; avoid broad direct UPDATE grants on decision/audit tables.
 - Never expose service-role keys in the browser. Service-role access bypasses RLS and belongs only in trusted server-side execution.
-- Test policies using at least two distinct test users and verify cross-owner reads, writes, updates, deletes, and attachment access all fail.
+- Test policies using owner, requester, approver and a user from a different workspace; verify each role's allowed/denied operations, cross-workspace access, invitation abuse, seat-limit race conditions and attachment access.
 - Policy definitions should be reviewed for recursive policy dependencies and efficient indexed lookups before migration.
 
 ## 7. Request lifecycle
@@ -216,7 +216,7 @@ All transitions must be validated by trusted logic. Record each material transit
 
 - Fresh migration completes without errors and is repeatable through migration tooling.
 - Required columns, checks, foreign keys, unique constraints, and indexes exist.
-- User A can create and access their workspace data; User B cannot read or mutate it.
+- Owner, requester and approver can perform only their permitted workspace actions; an external user cannot read or mutate any workspace data.\n- Invitation tokens are single-use, expire, cannot be replayed and cannot assign a more privileged role than authorised.\n- Concurrent invitations cannot exceed the plan's active-seat allowance.\n- Monthly request counts and approval-stage entitlements are enforced server-side from the subscription record.
 - Attempts to spoof owner, creator, decision actor, or workspace ID are rejected.
 - Invalid status/priority/decision values are rejected by the database.
 - Cross-workspace parent/child references are rejected.
@@ -239,7 +239,7 @@ All transitions must be validated by trusted logic. Record each material transit
 
 ## 11. Decisions still required
 
-- One workspace per owner vs allowing multiple workspaces later.
+- Confirm one workspace per subscription for launch; multi-workspace billing is not included in the initial price book.
 - Whether typed request details are fixed for MVP or some controlled custom fields are needed.
 - Exact request-number format and sequence implementation.
 - Whether attachments ship in MVP; allowed file types, maximum size, and retention.
@@ -252,4 +252,4 @@ All transitions must be validated by trusted logic. Record each material transit
 
 ## 12. Readiness gate
 
-This document is a proposal. No Supabase project, database migration, application code, production data, or paid service has been created by this plan. Proceed to actual migration SQL only after the MVP decisions above are reviewed and approved.
+This document is a proposal. No production database migration or application code has been created by this plan. The paid package requires multi-user membership, invitations, roles and subscription entitlements; implement and security-test these before accepting paying customers.
