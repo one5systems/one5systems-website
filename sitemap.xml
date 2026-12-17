@@ -15,4 +15,7 @@
   <url><loc>https://one5systems-website.vercel.app/products/field-service.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://one5systems-website.vercel.app/products/inventory-orders.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://one5systems-website.vercel.app/products/booking-appointments.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/subscription-billing.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/customer-support.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/cookie-policy.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>
