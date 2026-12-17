@@ -36,6 +36,11 @@ one5systems-website/
 │   └── one5-logo.webp
 ├── index.html
 ├── styles.css
+├── 404.html
+├── favicon.svg
+├── robots.txt
+├── sitemap.xml
+├── vercel.json
 ├── README.md
 └── WEBSITE_DOCUMENTATION.md
 ```
@@ -51,6 +56,8 @@ The current design uses an editorial, expressive visual style with:
 - Individual CSS illustrations for the product cards.
 - Responsive layouts for smaller screens.
 - Reduced-motion handling for visitors who request reduced animation.
+- Visible keyboard focus states and a skip-to-content link.
+- A branded 404 page for unknown routes.
 
 ## Main page sections
 
@@ -83,6 +90,23 @@ The public URL is the configured deployment address. Confirm the latest deployme
 
 The marketing website is static and does not currently need Supabase. A separate Supabase project should be created when the first SaaS application, Workflow & Approvals, requires backend services.
 
+## Search, sharing and browser metadata
+
+- Descriptive page title and meta description.
+- Canonical URL currently points to the Vercel preview domain and must be changed when a custom domain is selected.
+- Open Graph and X/Twitter summary metadata.
+- SVG favicon.
+- `robots.txt` and an XML sitemap, both currently referencing the Vercel preview domain.
+- Baseline Vercel response headers: content-type sniffing protection, clickjacking protection, referrer policy, and disabled camera/microphone/location permissions.
+
+## Accessibility
+
+- Semantic page landmarks and a labelled primary navigation.
+- Skip-to-content link.
+- Visible keyboard focus treatment.
+- Responsive layouts and reduced-motion support.
+- Manual keyboard and screen-reader review remains part of final acceptance.
+
 ## Contact
 
 Public website contact address: one5systems@gmail.com
@@ -100,9 +124,12 @@ Public website contact address: one5systems@gmail.com
 
 - [x] Static website source committed to the `main` branch.
 - [x] Website documentation added to the repository.
-- [ ] Confirm the latest Vercel deployment is successful.
-- [ ] Review the live site on desktop and mobile.
-- [ ] Confirm all navigation and contact links work.
-- [ ] Confirm the logo and all visual assets load correctly.
+- [ ] Confirm the latest Vercel deployment is successful in the ONE5 Systems Vercel account.
+- [ ] Review the live site on desktop, tablet and mobile.
+- [ ] Test all navigation, email links, keyboard focus and skip link.
+- [ ] Confirm the logo, favicon and all visual assets load correctly.
+- [ ] Validate metadata, robots.txt, sitemap.xml and security response headers.
+- [ ] Review accessibility with keyboard-only navigation and a screen reader.
+- [ ] Replace the temporary Vercel canonical, sitemap and robots URLs after a domain is selected.
 
 This document describes the website implementation and intended deployment configuration. Update it when the source structure, product lineup, hosting configuration, or public URL changes.
