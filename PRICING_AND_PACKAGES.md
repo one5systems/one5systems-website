@@ -1,22 +1,20 @@
 # ONE5 Systems — Launch Pricing & Package Specification
 
 **Status:** Recommended launch price book approved for product planning by the business owner on 17 December 2026. Prices are public list-price recommendations; checkout is not yet live.  
-**Business:** ONE5 Systems, Pakistan-based sole proprietorship; customers worldwide.  
+**Business:** ONE5 Systems; legal contracting entity and jurisdiction to be confirmed before customer accounts or payments open.  
 **Commercial model:** Five independently subscribed SaaS products. No mandatory bundle.
 
 ## 1. Portfolio-wide commercial rules
 
 - Currency: USD list prices. Any local-currency display or conversion is controlled by the eventual payment provider and shown before payment.
 - Billing: monthly, or annual prepaid at the equivalent of 10 monthly payments (16.67% saving / two months free).
-- Trial: 14 calendar days on Professional-level functionality, no payment card required, one trial per business/workspace per product. Trial ends without an automatic charge; the customer must actively choose a paid plan.
-- No permanent free tier at launch.
-- No setup fee for standard self-service subscriptions.
-- No platform overage charges at launch. Product quotas are hard limits per subscription billing cycle. Show usage and warnings in-product; at 100%, prevent new quota-consuming actions while preserving read access and existing records. Offer upgrade or wait for the next cycle.
+- Trial: 14 calendar days on Professional-level functionality, no payment card required. Trial ends without an automatic charge; the customer must actively choose a paid plan. Eligibility and repeat-trial rules must be disclosed before activation.
+- No permanent free tier is currently planned.
+- Setup fees, overage policies and non-Workflow product quotas are not yet confirmed; do not promise that they are zero or included.
+- Workflow & Approvals uses the specific package quotas defined in Section 2. Its enforcement must preserve existing records and read access when a quota is reached.
 - A quota is measured per product workspace unless the product section explicitly states per-agent billing.
 - Helpdesk is billed per named support agent per month; minimum one paid agent. Customer/requester portal users are not paid agent seats.
-- Plan changes: upgrades take effect immediately with any applicable prorated charge shown before confirmation; downgrades take effect at the next renewal. Final billing-provider behavior must be tested before checkout launch.
-- Cancellation: monthly plans can be cancelled before the next renewal and remain accessible through the paid period. Annual plans can be set not to renew and remain accessible through the prepaid term.
-- Refunds: no prorated refund for unused time or a voluntary cancellation, except where required by applicable law, a duplicate charge, or a verified billing error. The final terms must be legally reviewed for applicable consumer rights.
+- Plan changes, cancellation, renewal, access after cancellation and refund rules are not yet finalized. Publish the applicable terms and show them before checkout; do not imply a policy that has not been approved and implemented.
 - Taxes: shown/calculated at checkout as required by the customer's location and payment-provider arrangement. Public list prices are before any checkout tax unless explicitly stated otherwise.
 - No transaction fee is charged by ONE5 on the listed subscription prices. External payment processing, messaging, maps, email delivery or other third-party services must not be represented as included unless their cost and allowance are explicitly listed.
 - Support: standard support through the published contact channel. Do not promise 24/7 coverage, guaranteed response times, or an SLA. Any enhanced enterprise service requires a separate written agreement.
@@ -46,89 +44,36 @@
 
 ## 3. Helpdesk & Support
 
-**Billing unit:** per named agent/month. One agent minimum. Requesters/customers using the portal do not consume agent seats.
-
-| Plan | Monthly per agent | Annual per agent | Monthly ticket allowance / workspace | Shared inboxes |
-|---|---:|---:|---:|---:|
-| Starter | $15 | $150/year | 500 | 1 |
-| Professional | $39 | $390/year | 3,000 | 5 |
-| Business | $69 | $690/year | 10,000 | 15 |
-| Enterprise | Custom | Custom | Custom | Custom |
-
-**Starter includes:** email and web-form ticket intake; shared inbox; ticket assignment and status lifecycle; customer/contact records; basic canned responses; standard ticket reports; one knowledge base.
-
-**Professional adds:** customer portal; automation rules; SLA timers and business hours; custom ticket fields; advanced reports; multiple inboxes.
-
-**Business adds:** advanced routing and queues; custom agent roles; audit history; advanced automation; multi-brand support only if implemented; higher ticket and inbox limits.
+**Billing unit:** per agent/month, as shown on the public pricing page. The detailed feature inclusions, agent definitions, capacity allowances and limits for each tier remain to be confirmed and published before subscriptions open.
 
 **Excluded from launch pricing:** paid voice, SMS, WhatsApp, social messaging, AI usage charges and third-party channel costs unless a separate product add-on is later approved and priced. No AI feature should be promised by this price book.
 
 ## 4. Field Service Management
 
-**Billing unit:** per workspace/month. Technician seats and work orders are capped by plan.
-
-| Plan | Monthly | Annual prepaid | Technicians | Work orders / billing month | Locations |
-|---|---:|---:|---:|---:|---:|
-| Starter | $19 | $190/year | 1 | 100 | 1 |
-| Professional | $49 | $490/year | 5 | 500 | 3 |
-| Business | $99 | $990/year | 15 | 2,000 | 10 |
-| Enterprise | Custom | Custom | Custom | Custom | Custom |
-
-**Starter includes:** customer and service-site records; work order creation; basic job calendar; technician assignment; work order statuses; notes and standard activity history.
-
-**Professional adds:** dispatch board; technician schedules; job checklists; recurring work orders; customer and site history; operational reports.
-
-**Business adds:** asset/service history; parts usage records; multi-location coordination; team permissions; advanced scheduling and reports.
+**Billing unit:** per workspace/month. The detailed feature inclusions, capacity allowances and limits for each tier remain to be confirmed and published before subscriptions open.
 
 **Not included unless separately developed and costed:** route optimisation, live GPS tracking, offline mobile application, payment collection, SMS messaging, payroll, accounting and external map/API fees.
 
 ## 5. Inventory & Orders
 
-**Billing unit:** per workspace/month. Users, locations, SKUs and order volume are capped.
-
-| Plan | Monthly | Annual prepaid | Users | Locations | Orders / billing month | Active SKUs |
-|---|---:|---:|---:|---:|---:|---:|
-| Starter | $19 | $190/year | 2 | 1 | 500 | 1,000 |
-| Professional | $49 | $490/year | 5 | 3 | 2,000 | 5,000 |
-| Business | $99 | $990/year | 10 | 5 | 7,500 | 20,000 |
-| Enterprise | Custom | Custom | Custom | Custom | Custom | Custom |
-
-**Starter includes:** product catalogue; stock-on-hand; stock movement ledger; basic purchase and sales orders; low-stock thresholds and alerts; standard reports.
-
-**Professional adds:** multi-location transfers; supplier records; CSV import/export; reorder controls; expanded order and stock reporting.
-
-**Business adds:** advanced permissions; audit history; bulk stock operations; expanded inventory reports; higher product, user, location and order limits.
+**Billing unit:** per workspace/month. The detailed feature inclusions, capacity allowances and limits for each tier remain to be confirmed and published before subscriptions open.
 
 **Not included unless separately developed and costed:** accounting, tax invoicing, ecommerce storefront, shipping carrier fees, warehouse automation hardware, advanced serial/batch traceability and external marketplace connector fees.
 
 ## 6. Booking & Appointments
 
-**Billing unit:** per workspace/month. Staff, locations and bookings are capped.
-
-| Plan | Monthly | Annual prepaid | Staff / providers | Bookings / billing month | Locations |
-|---|---:|---:|---:|---:|---:|
-| Starter | $9 | $90/year | 1 | 100 | 1 |
-| Professional | $19 | $190/year | 5 | 500 | 3 |
-| Business | $39 | $390/year | 15 | 2,000 | 5 |
-| Enterprise | Custom | Custom | Custom | Custom | Custom |
-
-**Starter includes:** public booking page; service catalogue; staff availability; appointment creation and management; customer records; basic calendar and reports.
-
-**Professional adds:** team calendars; configurable cancellation and rescheduling rules; automated email confirmations/reminders where email delivery is configured; multiple locations; expanded reports.
-
-**Business adds:** advanced scheduling and resource management; staff permissions; multi-location oversight; appointment history and advanced reports.
+**Billing unit:** per workspace/month. The detailed feature inclusions, capacity allowances and limits for each tier remain to be confirmed and published before subscriptions open.
 
 **Not included unless separately developed and costed:** payment collection/deposits, SMS reminders, video meetings, marketing automation, waitlist automation and external calendar/SMS provider fees.
 
 ## 7. Entitlement and quota behavior
 
-- Usage counters reset at the start of each subscription billing cycle, not necessarily on the first day of a calendar month.
-- The product must show current usage, included allowance, reset date and a warning before the limit is reached.
-- At 80% usage, show a non-blocking warning. At 100%, block new quota-consuming actions, preserve all existing records and allow read/export access where safe.
-- Never silently delete records or charge an overage.
-- Upgrade screens must show the new price, billing period, proration and effective date before confirmation.
-- Seat increases for Helpdesk are billed at the published per-agent price. Other products require an upgrade when their included seat limit is reached; no unlisted seat add-on at launch.
-- Enterprise custom limits must be recorded in the subscription entitlement record and written order.
+- The confirmed numerical entitlement model in this document applies to Workflow & Approvals only.
+- Do not invent quotas, seats, capacity, feature gates, overage fees or add-on prices for Helpdesk, Field Service, Inventory & Orders or Booking & Appointments.
+- Before those products open for subscription, publish their tier inclusions, measurable capacity allowances, enforcement behavior and any paid add-ons in both product documentation and the application.
+- For Workflow & Approvals, enforce the defined package limits authoritatively on the server/database. At a limit, block only the new over-limit action and preserve existing records and safe read/export access.
+- Never silently delete customer records or charge an unapproved overage.
+- Any Enterprise limits must be recorded in the subscription entitlement record and written order.
 
 ## 8. Launch and payment readiness
 
@@ -170,4 +115,4 @@ Sources:
 - https://stripe.com/global
 - https://docs.lemonsqueezy.com/migration
 
-**Document control:** This price book is the source of truth for product scope, entitlements and website pricing. Any change must be reflected in this document, the public pricing page, product-specific plan disclosures, billing implementation, tests and applicable legal terms.
+**Document control:** This price book is the source of truth for approved list prices and the confirmed Workflow & Approvals entitlement model. The other four products' detailed package entitlements remain intentionally unspecified until approved. Any future change must be reflected in this document, the public pricing page, product-specific plan disclosures, billing implementation, tests and applicable legal terms.
