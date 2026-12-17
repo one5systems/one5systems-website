@@ -175,7 +175,31 @@ Create indexes only for real query paths and foreign-key joins:
 - `activity_events(workspace_id, created_at desc)`
 - Add indexes on referencing foreign-key columns where PostgreSQL does not already provide them automatically. Primary/unique indexes do not cover every FK access pattern.
 
-## 6. RLS and authorization outline
+## 6. Commercial entitlements and quota enforcement
+
+The database and trusted server operations must enforce the public Workflow & Approvals price book:
+
+| Entitlement | Starter | Professional | Business |
+|---|---:|---:|---:|
+| Active members (owner included) | 3 | 10 | 25 |
+| Active workflows | 5 | 20 | 50 |
+| Submitted requests per billing cycle | 100 | 1,000 | 5,000 |
+| Sequential approval stages per workflow | 1 | 3 | 5 |
+| Workspaces per subscription | 1 | 1 | 1 |
+
+Implementation requirements:
+- Treat the subscription record and its server-managed entitlement snapshot as authoritative; never accept a plan or limit from browser input.
+- Enforce member acceptance, workflow activation and request submission through transactional operations so concurrent requests cannot exceed limits.
+- Owner consumes one active-member seat. Pending invitations do not consume a seat until accepted; revoked members do not consume seats.
+- Count successful submissions within the subscription's exact billing-period boundaries. Drafts, failed validations and idempotent retries do not count.
+- Count active workflows, not archived/deactivated workflows. Existing requests retain the workflow version used at submission.
+- Store billing period boundaries in the subscription record. Do not calculate a cycle from local calendar-month assumptions.
+- At a limit, reject only the new action that would exceed the entitlement; retain existing data and read/export access.
+- Downgrades must not delete data or silently revoke access. At the effective downgrade date, prevent new additions above the lower limit while preserving existing records.
+- Trial uses the selected tier's limits. It must expire without automatic paid conversion unless the customer explicitly subscribes under a separately approved checkout flow.
+- Enterprise entitlements are individually configured and must not inherit Business limits implicitly.
+
+## 7. RLS and authorization outline
 
 - Enable RLS on every table containing workspace or user data; default-deny access.
 - A signed-in user may read workspace data only through active membership; owner/admin privileges are checked separately for management actions.
@@ -186,7 +210,7 @@ Create indexes only for real query paths and foreign-key joins:
 - Test policies using owner, requester, approver and a user from a different workspace; verify each role's allowed/denied operations, cross-workspace access, invitation abuse, seat-limit race conditions and attachment access.
 - Policy definitions should be reviewed for recursive policy dependencies and efficient indexed lookups before migration.
 
-## 7. Request lifecycle
+## 8. Request lifecycle
 
 Proposed lifecycle:
 - draft → submitted or cancelled
@@ -198,7 +222,7 @@ Proposed lifecycle:
 
 All transitions must be validated by trusted logic. Record each material transition in activity history and decision history where applicable. A request's current status is a projection of authorized events, not a free-form client update.
 
-## 8. Migration sequence
+## 9. Migration sequence
 
 1. Confirm MVP workspace model, request form fields, request numbering, and attachment policy.
 2. Create extensions only if required and available in the target Supabase project; use platform-supported UUID generation.
@@ -212,7 +236,7 @@ All transitions must be validated by trusted logic. Record each material transit
 10. Run migration on a disposable test project/database; validate fresh install and rollback/recovery before applying to any real environment.
 11. Commit migration files to the product repository and record migration version; never make undocumented manual production schema edits.
 
-## 9. Test and acceptance matrix
+## 10. Test and acceptance matrix
 
 - Fresh migration completes without errors and is repeatable through migration tooling.
 - Required columns, checks, foreign keys, unique constraints, and indexes exist.
@@ -228,7 +252,7 @@ All transitions must be validated by trusted logic. Record each material transit
 - Data export and account/workspace deletion behavior are tested against approved retention policy.
 - Backup/restore is exercised before production use.
 
-## 10. Rollback and recovery
+## 11. Rollback and recovery
 
 - Use versioned migration files and a reviewed deployment sequence.
 - Prefer additive migrations. For destructive changes, use expand → migrate data → verify → contract in a later release.
@@ -237,7 +261,7 @@ All transitions must be validated by trusted logic. Record each material transit
 - For schema rollback after data has been written, restore from a tested backup or write a compensating migration; do not assume reversing DDL restores lost data.
 - Define backup frequency, retention, recovery-point objective, and recovery-time objective before production data is accepted.
 
-## 11. Decisions still required
+## 12. Decisions still required
 
 - Confirm one workspace per subscription for launch; multi-workspace billing is not included in the initial price book.
 - Whether typed request details are fixed for MVP or some controlled custom fields are needed.
@@ -250,6 +274,6 @@ All transitions must be validated by trusted logic. Record each material transit
 - Notification provider and whether email notifications are included at launch.
 - Final backup and recovery commitments.
 
-## 12. Readiness gate
+## 13. Readiness gate
 
 This document is a proposal. No production database migration or application code has been created by this plan. The paid package requires multi-user membership, invitations, roles and subscription entitlements; implement and security-test these before accepting paying customers.
