@@ -254,3 +254,8 @@ The repository includes [DECISION_REGISTER.md](DECISION_REGISTER.md), a proposed
 ## Workflow & Approvals implementation blueprint
 
 The repository now includes [specifications/workflow-approvals-implementation-blueprint.md](specifications/workflow-approvals-implementation-blueprint.md). This planning document translates the first product's functional scope into a screen build order, request form fields, proposed database entities, status lifecycle, owner-only permission matrix, security requirements, notification plan, test strategy, incremental development phases, and unresolved approval decisions. It does not indicate that the product or its infrastructure has been built.
+
+
+## Workflow & Approvals database design and migration plan
+
+The repository now includes [specifications/workflow-approvals-database-design.md](specifications/workflow-approvals-database-design.md), a proposed PostgreSQL/Supabase schema and migration plan for the first product. It outlines core tables and relationships, typed request data, constraints and indexes, RLS/authorization requirements, request lifecycle, migration order, test/acceptance matrix, rollback and recovery safeguards, and decisions still requiring approval. It is a design proposal only; no Supabase project or migration has been created or applied.
