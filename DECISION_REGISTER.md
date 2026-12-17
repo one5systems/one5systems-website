@@ -1,0 +1,207 @@
+# ONE5 Systems — Technical Decision Register
+
+**Status:** Proposed decisions for owner review.  
+**Scope:** Shared decisions to make before implementing Workflow & Approvals.  
+**Rule:** Recommendations below are not final approvals. Any choice affecting cost, public promises, data protection, or product scope requires explicit owner approval.
+
+## Decision summary
+
+| ID | Topic | Recommended starting point | Approval status |
+|---|---|---|---|
+| TDR-01 | Product application stack | Next.js + TypeScript, hosted on Vercel; validate current versions and requirements before scaffold | Proposed |
+| TDR-02 | Database/backend | Supabase PostgreSQL, Auth, RLS; server functions for privileged operations | Proposed |
+| TDR-03 | Product isolation | Separate repo, Vercel project, Supabase project and product data for each SaaS | Proposed |
+| TDR-04 | First release user model | Single owner account, one private workspace; keep schema extensible for members | Proposed |
+| TDR-05 | Authentication | Supabase email/password with verified email and password reset; no social login initially | Proposed |
+| TDR-06 | MFA | Encourage or require MFA before commercial launch if supported and tested; decide exact policy | Open |
+| TDR-07 | Authorization | Deny-by-default RLS plus server-side permission checks and negative tests | Proposed |
+| TDR-08 | File attachments | Private storage only where first-release workflows require it; define quotas and retention | Open |
+| TDR-09 | Email notifications | Choose provider after comparing cost, deliverability, domain setup and limits | Open |
+| TDR-10 | In-app notifications | Store important notification events in product database; implement only where useful | Proposed |
+| TDR-11 | Audit history | Append-oriented business activity history for key state changes | Proposed |
+| TDR-12 | Backups | Verify provider plan, export strategy and restoration process before real customer data | Open |
+| TDR-13 | Billing | No checkout until plans, provider, tax/refund/cancellation rules and entitlements are approved | Open |
+| TDR-14 | Plans | Starter, Professional, Business, Enterprise names may remain illustrative; exact prices/features/limits undecided | Open |
+| TDR-15 | Product support | Publish only support channels and response commitments actually staffed | Proposed |
+| TDR-16 | Hosting region | Choose after reviewing user/customer geography, latency, data obligations and provider options | Open |
+| TDR-17 | Testing | Unit, integration, RLS/security, critical end-to-end, migration and responsive/accessibility tests | Proposed |
+| TDR-18 | Release process | Staged release, production smoke tests, documented migration and rollback procedure | Proposed |
+| TDR-19 | Data retention/deletion | Define record-specific archive, export and permanent deletion policy before launch | Open |
+| TDR-20 | Legal/privacy readiness | Review actual entity, providers, data practices, terms and customer commitments before commercial use | Open |
+
+## TDR-01 — Application stack
+
+**Recommendation:** Use a TypeScript-based web application framework suitable for server-rendered pages and server-side actions, with React-based UI and Vercel hosting. Next.js is a candidate, not a final commitment.
+
+Reasons:
+- One coherent codebase for UI and server-side application endpoints.
+- Strong ecosystem and deployment fit with Vercel.
+- TypeScript can reduce common data-shape and refactoring errors.
+- Can support a responsive browser-based SaaS without requiring a mobile app.
+
+Trade-offs and controls:
+- Framework features and deployment behavior change over time; pin supported versions and verify official guidance at build time.
+- Keep core business rules framework-independent where practical.
+- Avoid experimental features and unnecessary libraries.
+- Confirm that the app's chosen rendering, caching and server-function model is safe for private, user-specific data.
+
+**Approval needed:** Framework, language, UI library, package manager, and initial project template.
+
+## TDR-02 — Backend and database
+
+**Recommendation:** Supabase PostgreSQL, Supabase Auth, and RLS for the initial product, with trusted server-side code for privileged operations.
+
+Reasons:
+- Reduces initial infrastructure burden.
+- Provides relational data integrity and authentication in one managed platform.
+- Fits the existing ONE5 account direction.
+
+Trade-offs:
+- Free-tier availability, pausing, backups, quotas, and production support must be checked before launch.
+- Supabase-specific auth/storage/API behavior may create some vendor coupling.
+- RLS policies require deliberate design and automated security testing.
+
+**Approval needed:** Confirm Supabase as the first product backend after plan and region review.
+
+## TDR-03 — Product isolation
+
+**Recommendation:** Each product receives its own repository, deployment project, database project, product-specific secrets, and release cycle when development begins.
+
+Benefits:
+- Product outages and releases remain isolated.
+- Product data and subscription entitlements are separated.
+- Easier product-specific pricing, support, and eventual sale/retirement.
+
+Trade-off: More separate resources to maintain. Keep shared standards and templates in documentation; avoid a runtime dependency between products.
+
+**Decision:** Preserve product independence as a portfolio-level requirement.
+
+## TDR-04 — First release workspace and roles
+
+**Recommendation:** Workflow & Approvals starts with one owner account and one private workspace. Keep records workspace-scoped so multi-user collaboration can be added later.
+
+Do not build invitations, team roles, enterprise admin, or complex access matrices in the first release unless explicitly added to scope.
+
+**Approval needed:** Confirm owner-only first release and whether a future multi-user extension is a priority or merely a possibility.
+
+## TDR-05 — Authentication
+
+**Recommendation:** Email/password using the chosen managed auth provider, with email verification, secure password reset, session handling, and account recovery. No social sign-in initially.
+
+**Not assumed:** SSO, magic-link-only login, passkeys, external identity providers, or enterprise identity management.
+
+**Approval needed:** Authentication method and whether verified email is mandatory before access.
+
+## TDR-06 — MFA
+
+MFA is a security improvement, especially for owner/admin accounts. The exact implementation and enforcement policy must be checked against the selected provider and user experience.
+
+**Open decision:** Require MFA for the owner before commercial launch, offer it optionally to users, or defer it until supported and tested.
+
+## TDR-07 — Permissions
+
+**Recommendation:** RLS on all exposed tables, deny-by-default policies, workspace-scoped access, server-side authorization checks, and tests for cross-user/cross-workspace access attempts.
+
+Do not trust hidden buttons, client route guards, or a user-supplied workspace ID as security controls.
+
+**Decision:** Security baseline is mandatory; product roles are defined separately in each product spec.
+
+## TDR-08 — File attachments
+
+Some planned workflows may need documents or photos, but file upload increases security, storage, backup, and retention obligations.
+
+**Recommendation:** Add uploads only where essential to the first release. Keep buckets private, scope access to workspace/record permissions, validate file type/size server-side, and use signed access URLs.
+
+**Open decisions:** Allowed file types, size limits, quotas, retention, deletion, and whether scanning is required before launch.
+
+## TDR-09 — Email notifications
+
+Email notifications need a verified sending domain, SPF/DKIM/DMARC alignment, deliverability monitoring, provider limits, and a way to handle bounces or failures.
+
+**Recommendation:** Compare a small number of providers when the product's notification needs are defined. Do not select or pay for a provider prematurely.
+
+**Open decisions:** Provider, sending domain/subdomain, sender identity, notification types, frequency controls, and delivery/error reporting.
+
+## TDR-10 — In-app notifications
+
+**Recommendation:** Persist important notification events so users can see relevant workflow updates after signing in. Avoid building push notifications or real-time infrastructure unless a clear need emerges.
+
+**Open decision:** Whether the first release needs an in-app notification centre or can use a simpler task/work queue and email.
+
+## TDR-11 — Audit history
+
+**Recommendation:** Record key business state changes with actor, timestamp, record reference, action, and limited change details. Protect history from normal user edits.
+
+**Open decisions:** Which events are logged, how long history is retained, and whether export is required for the first release.
+
+## TDR-12 — Backup and recovery
+
+**Recommendation:** Before customer data is accepted, verify the selected service's actual backup/recovery features, export key data, and test a restoration procedure.
+
+Do not advertise backup frequency, retention, or recovery time until the actual plan and tested procedure support those claims.
+
+**Open decision:** Acceptable recovery objectives and any paid backup feature, if needed.
+
+## TDR-13/14 — Billing, trials, plans, and entitlements
+
+**Recommendation:** Keep the first product in private testing without live checkout. Decide commercial model after the product's scope, value, operating cost, and target customer are better understood.
+
+Before billing is built, approve:
+- Price and currency.
+- Trial duration and conversion behavior.
+- Limits and feature entitlements per tier.
+- Payment provider and supported customer regions.
+- Tax, invoice, refund, cancellation, renewal, failed-payment and grace-period rules.
+- Billing webhook validation and reconciliation.
+
+Do not show unapproved prices or feature limits as confirmed offers on the website.
+
+## TDR-15 — Support commitments
+
+**Recommendation:** Start with a published general contact route and a realistic support process. Do not claim 24/7 support, response-time guarantees, live chat, or SLA until there is an operational service behind it.
+
+**Open decision:** Support hours, response target, channels, and escalation process for paying customers.
+
+## TDR-16 — Hosting region and data obligations
+
+**Recommendation:** Choose a region based on the intended first customers, latency, available provider regions, data protection obligations, and cost. Do not assume the best region solely from the founder's location.
+
+**Open decisions:** Target launch markets, customer data residency expectations, and legal review.
+
+## TDR-17/18 — Quality and release process
+
+**Recommendation:** Use automated tests for core business rules and permissions, integration tests for database/auth/storage, end-to-end tests for critical user journeys, migration tests, responsive/accessibility checks, and production smoke tests.
+
+Release checklist:
+- Functional acceptance criteria pass.
+- RLS and negative access tests pass.
+- Migration reviewed and tested.
+- Environment variables and secrets verified.
+- Error handling and basic operational visibility exist.
+- Policies accurately describe the deployed product.
+- Rollback/recovery path is documented.
+
+**Decision:** Make this checklist a release gate, with risk-based exceptions documented rather than silently ignored.
+
+## TDR-19 — Retention, export, and deletion
+
+**Recommendation:** Define lifecycle behavior per record type. Archive is not the same as permanent deletion. Provide a practical data export and account/workspace deletion process before commercial launch.
+
+**Open decisions:** Retention periods, legal hold needs, backup deletion timing, export format, and customer-request handling.
+
+## TDR-20 — Legal and privacy readiness
+
+The corporate website's privacy and terms pages are pre-launch drafts. Before collecting customer business data or charging customers, review the real business entity, hosting and email providers, data categories, access practices, retention, subprocessors, user rights, subscription terms, and support commitments.
+
+This register is an engineering planning document and not legal advice or a compliance certification.
+
+## Recommended next gate
+
+Before app implementation:
+1. Review and approve the shared architecture.
+2. Confirm the first-release owner-only scope.
+3. Resolve authentication, region, email, attachment, audit, backup, and data-retention choices.
+4. Confirm website live deployment and public content.
+5. Then create the first product's dedicated resources and scaffold.
+
+**Decision log:** Add a date, decision owner, selected option, rationale, and any consequence for each approved or changed decision.
