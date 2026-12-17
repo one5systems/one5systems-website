@@ -114,3 +114,22 @@ section[id]{scroll-margin-top:96px}
 .manifesto-points div{gap:4px}
 .manifesto-stamp{text-align:left;margin-top:28px}
 }
+
+
+/* Product family — fuller descriptions and card rhythm */
+.products-head{align-items:start}
+.products-intro{max-width:370px}
+.products-intro p{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 13px}
+.product-card{min-height:520px}
+.product-card .card-copy{margin-top:24px;align-items:end}
+.product-detail{font-size:11px;line-height:1.75;color:var(--muted);margin:17px 0 3px;max-width:340px}
+@media(max-width:760px){
+.products-intro{max-width:100%;margin-top:20px}
+.products-intro p{font-size:12px;line-height:1.8}
+.product-card{min-height:440px}
+.product-card:first-child{min-height:455px}
+.product-detail{font-size:10px;line-height:1.7;margin-top:14px}
+}
+@media(max-width:390px){
+.product-card,.product-card:first-child{min-height:420px}
+}
