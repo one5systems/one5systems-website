@@ -1,0 +1,108 @@
+# ONE5 Systems Website Documentation
+
+## Project overview
+
+The ONE5 Systems website is the public marketing site for the ONE5 Systems product family.
+
+**Tagline:** ONE COMPANY. FIVE PRODUCTS. GLOBAL REACH.
+
+The site introduces the company, explains its product direction, presents the five planned SaaS products, communicates the staged roadmap, and provides a contact route.
+
+## Product portfolio
+
+The company plans five independent products:
+
+1. **Workflow & Approvals** — the first product planned for development.
+2. **Helpdesk & Support Ticket Management** — coming soon.
+3. **Field Service Management** — coming soon.
+4. **Inventory & Orders** — coming soon.
+5. **Booking & Appointments** — coming soon.
+
+The products are intended to be developed and released one at a time. Work on the next product is not to begin until the first product has achieved a sale.
+
+## Website technology
+
+- Static HTML for page structure.
+- CSS for layout, visual design, responsive behavior, and product illustrations.
+- Google Fonts: DM Sans and Space Grotesk.
+- No application database or server-side runtime is required for the current marketing website.
+- No environment variables are currently required.
+
+## Repository structure
+
+```text
+one5systems-website/
+├── assets/
+│   └── one5-logo.webp
+├── index.html
+├── styles.css
+├── README.md
+└── WEBSITE_DOCUMENTATION.md
+```
+
+## Visual direction
+
+The current design uses an editorial, expressive visual style with:
+
+- Warm off-white page background.
+- Electric blue, acid lime, coral, and lavender accents.
+- Large typographic headlines and modular content sections.
+- A hero composition representing the five-product ecosystem.
+- Individual CSS illustrations for the product cards.
+- Responsive layouts for smaller screens.
+- Reduced-motion handling for visitors who request reduced animation.
+
+## Main page sections
+
+1. Navigation and brand identity.
+2. Hero statement and five-product visual.
+3. Company manifesto.
+4. Product family overview.
+5. Company principles.
+6. Staged product roadmap.
+7. Contact section and footer.
+
+## Source control
+
+- GitHub account: `one5systems`
+- Repository: https://github.com/one5systems/one5systems-website
+- Production source branch: `main`
+
+Changes pushed to `main` are intended to trigger the connected Vercel deployment automatically.
+
+## Hosting
+
+- Hosting platform: Vercel
+- Project: `one5systems-website`
+- Intended public URL: https://one5systems-website.vercel.app
+- Plan: Vercel Hobby
+
+The public URL is the configured deployment address. Confirm the latest deployment status in the ONE5 Systems Vercel account before treating a specific commit as live.
+
+## Backend and database
+
+The marketing website is static and does not currently need Supabase. A separate Supabase project should be created when the first SaaS application, Workflow & Approvals, requires backend services.
+
+## Contact
+
+Public website contact address: one5systems@gmail.com
+
+## Operating principles
+
+- Keep ONE5 Systems infrastructure and credentials separate from all Dispatch Foundry projects.
+- Prefer free tiers and existing included capabilities where practical.
+- Do not add paid services without a clear requirement and approval.
+- Do not put credentials, API keys, or other secrets in source control.
+- Keep the five products independent; do not turn the portfolio into one combined application.
+- Build and validate one product at a time.
+
+## Current status and verification checklist
+
+- [x] Static website source committed to the `main` branch.
+- [x] Website documentation added to the repository.
+- [ ] Confirm the latest Vercel deployment is successful.
+- [ ] Review the live site on desktop and mobile.
+- [ ] Confirm all navigation and contact links work.
+- [ ] Confirm the logo and all visual assets load correctly.
+
+This document describes the website implementation and intended deployment configuration. Update it when the source structure, product lineup, hosting configuration, or public URL changes.
