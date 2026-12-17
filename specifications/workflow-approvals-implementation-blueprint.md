@@ -87,14 +87,15 @@ List/search, name, request type, supported field configuration, instructions, op
 Use a controlled schema of supported field types; no arbitrary scripts/formulas. Version templates so existing requests retain their original form definition.
 
 ### Workflow Builder
-Start with a simple configuration form rather than a drag-and-drop BPMN editor:
+Use a guided configuration form rather than a drag-and-drop BPMN/BPM engine:
 - Workflow name and request type
-- Active/inactive
-- Template selection
-- One owner review step
-- Submission and completion behavior
+- Active/inactive state and template selection
+- Sequential approval stages with named workspace-member approvers
+- Stage order, required decision and return/reject behavior
+- Plan-aware validation: Starter permits 1 stage, Professional 3, Business 5
+- Validate stage count, approver membership and permissions before activation; snapshot the workflow version on each submitted request
 
-Additional sequential reviewers are a future extension unless approved. Validate workflows before activation and snapshot the version on submitted requests.
+Conditional, parallel, delegated and automated escalation routing remain outside v1. Enforce the plan's active-workflow count separately from stage count.
 
 ### Activity History
 Record draft creation, edits, submission, review, approval, rejection, return, resubmission, cancellation, archive, task changes, and template/workflow changes.
@@ -139,27 +140,39 @@ Expected transitions:
 
 Enforce transitions on the server. Update request status, decision record, and activity event consistently. Reject stale or repeated decisions safely. Preserve prior decision and workflow/template versions.
 
-## 6. Owner-only permission matrix
+## 6. Commercial launch role and permission baseline
 
-| Action | Owner |
-|---|---|
-| View own workspace records | Allowed |
-| Create/edit draft | Allowed |
-| Submit request | Allowed |
-| Review pending request | Allowed |
-| Approve/reject/return | Allowed |
-| Cancel eligible request | Allowed |
-| Configure templates/workflows | Allowed |
-| Manage tasks | Allowed |
-| View activity/reports | Allowed |
-| Change workspace settings | Allowed |
-| Manage users/roles | Out of v1 scope |
-| Access another workspace | Denied |
-| Edit decision/activity history | Denied |
+| Action | Owner | Workspace Admin | Requester/Member | Approver |
+|---|---|---|---|---|
+| View workspace records | Allowed | Allowed | Own/authorised | Assigned/actionable |
+| Create and submit requests | Allowed | Allowed | Allowed | If also member |
+| Edit drafts | Allowed | Allowed | Own drafts | Own drafts only |
+| Approve/reject/return | Allowed | Only if assigned/authorised | Denied unless assigned | Assigned stage only |
+| Configure workflows/templates | Allowed | Professional+ | Denied | Denied |
+| Manage tasks | Allowed | Allowed | Own/assigned | Assigned |
+| View activity/reports | Full | Workspace scope | Own/authorised | Assigned/authorised |
+| Manage members/roles | Allowed | Professional+ with restrictions | Denied | Denied |
+| Change billing/transfer owner | Owner only | Denied | Denied | Denied |
+| Access another workspace | Denied | Denied | Denied | Denied |
+| Edit decision/activity history | Denied | Denied | Denied | Denied |
 
-Future roles (requester, reviewer, workflow admin, owner, auditor) require a separate least-privilege matrix before implementation.
+The owner counts toward the plan's active-member allowance. Starter supports 3 total active members, Professional 10 and Business 25. Workspace Admin functionality is available on Professional and Business; Starter remains owner-managed.
 
-## 7. Security requirements
+## 7. Plan entitlements and quota enforcement
+
+The server and database must enforce the public price-book entitlements, independently of UI state:
+
+| Entitlement | Starter | Professional | Business |
+|---|---:|---:|---:|
+| Active members, owner included | 3 | 10 | 25 |
+| Active workflows | 5 | 20 | 50 |
+| Submitted requests per billing cycle | 100 | 1,000 | 5,000 |
+| Sequential stages per workflow | 1 | 3 | 5 |
+| Workspaces per subscription | 1 | 1 | 1 |
+
+Use the subscription's trusted billing-period boundaries. Drafts do not count as submitted requests; validation failures and idempotent retries do not consume quota. Invitation acceptance and request submission require transactional capacity checks to prevent concurrent overages. At limits, block only new over-limit actions; preserve existing data and read/export access. Downgrade behavior must never delete members, workflows or requests; apply lower limits at the next paid period and prevent new additions above the lower limit. Trials inherit the selected plan's entitlements, with no automatic paid conversion at trial end unless separately and explicitly approved. Enterprise is individually configured.
+
+## 8. Security requirements
 
 - RLS enabled on all API-exposed tables; default deny.
 - Workspace membership/ownership enforced in RLS and trusted server logic.
@@ -171,7 +184,7 @@ Future roles (requester, reviewer, workflow admin, owner, auditor) require a sep
 - Avoid logging credentials or sensitive form contents.
 - Add appropriate abuse controls and safe error handling.
 
-## 8. Notification plan
+## 9. Notification plan
 
 Potential events: submitted, returned, approved/rejected, resubmitted, task due/assigned, workflow deactivated.
 Initial reliable source of truth is the app's request queue and activity history. Email can be added after provider/domain selection. Keep sensitive content out of email; link to authenticated records. Track delivery state and retry idempotently if email is enabled. No SMS, push, or realtime promises in v1.
@@ -212,7 +225,7 @@ Release gates: acceptance criteria pass, RLS/security tests pass, no unresolved 
 
 Do not begin the other four products in parallel before the first product milestone and customer feedback.
 
-## 11. Decisions required before implementation
+## 12. Decisions required before implementation
 
 - Confirm stack and project template.
 - Confirm the multi-user workspace and role matrix, and whether one workspace per subscription remains the launch rule.
