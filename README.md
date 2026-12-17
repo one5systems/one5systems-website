@@ -8,7 +8,9 @@ The official marketing website for ONE5 Systems and its five independent SaaS pr
 - **Repository:** https://github.com/one5systems/one5systems-website
 - **Hosting:** Vercel Hobby
 - **Source branch:** `main`
-- **Contact:** one5systems@gmail.com
+- **Email:** operations@one5systems.com
+- **Telephone:** +92 333 8211011
+- **WhatsApp:** +92 312 8211011
 
 ## Technology
 
