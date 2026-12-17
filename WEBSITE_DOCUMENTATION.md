@@ -210,3 +210,16 @@ Privacy and Terms remain pre-launch legal drafts and still require review before
 - The custom `404.html` page uses the approved WebP favicon asset.
 - The 404 page includes `noindex,follow` so it is not indexed as a standard content page.
 - The 404 page remains excluded from the XML sitemap.
+
+
+## Expanded product blueprints
+
+The five dedicated product pages now include detailed proposed product scope covering purpose, modules, feature descriptions, representative workflows, administration and trust controls, intended users, and possible future extensions.
+
+- **Workflow & Approvals:** purchase requests, expense approvals, leave requests, document sign-offs and configurable general business requests; workflow builder, forms, dashboard, approvals, tasks, templates, activity history, reporting and settings. Initial direction is single-owner, with multi-user roles considered as a staged extension.
+- **Helpdesk & Support:** ticket intake, inbox, ticket workspace, queues, assignment, priorities, service targets, customer records, knowledge base, templates, escalation, automation, reporting and administration.
+- **Field Service Management:** customer/site records, work orders, scheduling and dispatch, technician workspace, job status, checklists, job evidence, materials, time records and operational reporting.
+- **Inventory & Orders:** product catalogue, locations, stock ledger, purchasing, sales orders, reservations, fulfilment, returns, replenishment, barcode possibilities, reporting and stock controls.
+- **Booking & Appointments:** public booking pages, service catalogue, availability, calendars, staff/resources, customer booking journey, booking rules, reminders, cancellations, waitlists, possible payments, attendance and utilisation reporting.
+
+All detailed feature lists are explicitly presented as proposed direction, not live functionality, confirmed launch commitments, or plan entitlements. Future enhancements are subject to customer demand, security, reliability, implementation complexity and operating cost. The five products remain independent offerings, not a required bundle.
