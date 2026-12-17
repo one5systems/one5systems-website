@@ -1,6 +1,6 @@
 # Workflow & Approvals — Implementation Blueprint
 
-**Status:** Proposed plan for owner review; planning only, not implemented.  
+**Status:** Revised implementation baseline aligned with the ONE5 launch price book; planning only, not implemented.  
 **Purpose:** Convert the product functional specification and shared architecture into a practical first-release build plan.
 
 ## 1. First-release scope
@@ -14,10 +14,13 @@ Build a private owner-operated business request and approval application support
 
 The owner can create, submit, review, approve, reject, return, resubmit, track, and archive requests; configure basic templates/workflows; manage tasks; and view activity and reports.
 
-Initial release:
-- One authenticated owner account and one private workspace.
-- No public registration, invitations, multi-user roles, enterprise administration, or complex delegation unless separately approved.
-- Workspace-scoped records and actor metadata should make future multi-user expansion possible.
+Initial commercial release:
+- One private workspace owned by a verified account, with owner-invited members.
+- Multi-user collaboration is required from the first paid release because Starter includes 3 members, Professional 10, and Business 25.
+- Roles: Owner, Workspace Admin (Professional+), Requester/Member, and Approver. Business may support configurable permission groups only after a separate least-privilege design and test plan.
+- No open public workspace directory, cross-customer access, or unrestricted self-service invitations. Owner/admin controls invitations and seat removal.
+- Enforce the active-member entitlement server-side. A workspace cannot activate more members than its plan allows.
+- Preserve workspace-scoped records, actor identity and append-only decision history.
 
 Explicit exclusions: payment execution, payroll, accounting ledger, legally binding e-signature, complex BPMN, AI decision-making, public API, native mobile app, and enterprise SSO.
 
@@ -41,7 +44,7 @@ Show a prominent New Request action. Do not display nonfunctional controls or fa
 Sign-in, verification state where configured, password reset, secure recovery, clear errors, protected routes and API endpoints. Do not reveal whether arbitrary email addresses are registered.
 
 ### Workspace and Settings
-Workspace name, timezone, locale/date format, notification preferences, profile/security links. Data export, deletion, billing, and team controls appear only after their processes exist.
+Workspace name, timezone, locale/date format, notification preferences, profile/security links, member list, invitations, role assignment and seat usage. Show the current plan, member/workflow/request usage, cycle reset date and upgrade path only after billing/entitlement services exist.
 
 ### Dashboard
 Show real counts for requests needing review, pending action, drafts, recent updates, and overdue tasks if due dates are enabled. Include quick-create action and meaningful loading/empty/error states.
@@ -77,7 +80,7 @@ Only actionable pending requests; show reference, title/type, requester, submitt
 ### Tasks
 Fields: title, description, related request, due date, status, optional priority, assignee, completion timestamp.
 Statuses: Open, In Progress, Completed, Cancelled.
-Initial tasks are owner-managed. Record task state changes in activity history.
+Tasks can be assigned to authorised workspace members according to role and plan. Record creator, assignee and task state changes in activity history.
 
 ### Templates
 List/search, name, request type, supported field configuration, instructions, optional default due-date behavior, active/inactive, preview.
@@ -107,14 +110,14 @@ Use UUID keys, UTC timestamps, foreign keys, constraints, migrations, and indexe
 | Entity | Purpose / core fields |
 |---|---|
 | workspaces | id, name, owner auth user, timezone, locale, created/updated |
-| workspace_members | workspace, user, role; future-ready, no role UI in v1 |
+| workspace_members | workspace, user, role, invitation/activation state, joined/removed timestamps |
 | request_types | workspace, key, name, description, enabled |
 | templates | workspace, request type, name, version, validated definition, active |
 | workflows | workspace, request type, name, version, validated definition, active |
 | requests | workspace, reference, type, template/workflow version, title, description, validated form data, status, requester, current step, submitted/decided/due timestamps, created/updated, archive metadata |
 | request_decisions | workspace, request, step, decision, reason, actor, timestamp, workflow version |
 | tasks | workspace, related request, title, description, status, assignee, due/completed, created/updated |
-| activity_events | workspace, entity type/id, event key, actor, safe summary/details, timestamp |
+| activity_events | workspace, entity type/id, event key, actor, safe summary/details, timestamp |\n| workspace_subscriptions | workspace, plan key, subscription status, billing period, entitlement snapshot, provider reference (no card data) |
 
 Optional later entities: request comments, private attachments, notifications, report exports, workspace settings.
 
@@ -177,7 +180,7 @@ Initial reliable source of truth is the app's request queue and activity history
 
 **Unit:** request validation by type, date/amount rules, status transition matrix, template/workflow activation, report calculations.
 
-**Database/security:** unauthenticated denial, owner workspace scope, cross-workspace denial, status transition enforcement, actor/role spoofing denial, RLS tests against real policies, FK/unique constraints.
+**Database/security:** unauthenticated denial, member workspace scope, cross-workspace denial, status transition enforcement, invitation token replay/expiry tests, seat-limit enforcement, actor/role spoofing denial, RLS tests against real policies, FK/unique constraints.
 
 **Integration:** draft create/edit, submit, approve/reject/return/resubmit, atomic activity creation, template/workflow version snapshot, task lifecycle, recovery/session behavior, clean migration and upgrade migration.
 
@@ -193,9 +196,9 @@ Release gates: acceptance criteria pass, RLS/security tests pass, no unresolved 
 
 ## 10. Incremental development sequence
 
-**Phase 0 — Approval and setup:** confirm stack, owner-only scope, auth, region, backups, email, uploads and retention. Create repo and infrastructure only after approval.
+**Phase 0 — Approval and setup:** confirm stack, multi-user workspace scope, role matrix, auth/invitations, region, backups, email, uploads, billing provider and retention. Create repo and infrastructure only after approval.
 
-**Phase 1 — Secure foundation:** app shell, responsive navigation, authentication/recovery, workspace owner binding, migrations, RLS, security tests, settings.
+**Phase 1 — Secure foundation:** app shell, responsive navigation, authentication/recovery, workspace creation, invitations, membership roles, migrations, RLS, security tests, settings and subscription-entitlement foundation.
 
 **Phase 2 — Request engine:** types/forms, validation, draft save/edit, reference generation, submit/status lifecycle, list/detail, activity events.
 
@@ -212,7 +215,7 @@ Do not begin the other four products in parallel before the first product milest
 ## 11. Decisions required before implementation
 
 - Confirm stack and project template.
-- Confirm owner-only v1 and one private workspace.
+- Confirm the multi-user workspace and role matrix, and whether one workspace per subscription remains the launch rule.
 - Confirm email/password and verified-email policy.
 - Decide MFA requirement.
 - Select hosting/database region after target-market and provider review.
@@ -222,6 +225,6 @@ Do not begin the other four products in parallel before the first product milest
 - Confirm backup, recovery, retention, and deletion process.
 - Approve final v1 request types and fields.
 - Decide whether v1 needs a configurable workflow builder or can begin with a fixed owner review.
-- Confirm no public signup or billing checkout in initial release.
+- Confirm invitation policy, trial activation, subscription state, and no public self-service checkout until payment integration is approved.
 
 **Document control:** This blueprint is a planning baseline. Changes affecting scope, cost, security, or data handling require approval and should be recorded before implementation.
