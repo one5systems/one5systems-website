@@ -1,0 +1,147 @@
+# Workflow & Approvals — MVP Decisions and Setup Checklist
+
+**Status:** Owner-approved MVP baseline; setup and implementation checklist  
+**Product:** ONE5 Systems Workflow & Approvals  
+**Scope:** First independently sold ONE5 SaaS product  
+**Important:** This approval establishes the planning baseline. It does not authorize creating external infrastructure, deploying code, purchasing services, or collecting customer data. Those actions remain separate execution steps.
+
+## 1. MVP decisions recorded
+
+| Topic | MVP baseline |
+|---|---|
+| Product strategy | Workflow & Approvals is the first product; build and validate it before starting another product |
+| Product isolation | Dedicated repository, Vercel project, and Supabase project; no shared customer database with other ONE5 products |
+| First release user model | Single owner, single private workspace; no multi-user collaboration or public signup |
+| Authentication | Supabase Auth; owner signs in to a private application |
+| Authorization | PostgreSQL RLS plus trusted server/database logic; never UI-only security |
+| Request categories | Purchase, expense, leave, document, and general business requests |
+| Workflow | MVP supports one owner review/decision step; complex multi-step, parallel, delegated, or conditional approvals are deferred |
+| Request history | Submitted requests, decisions, and activity history are preserved; ordinary product actions do not erase audit history |
+| Tasks | Basic task/follow-up records; owner-only in MVP |
+| Templates | Basic request templates; deactivate rather than delete when historical references exist |
+| Attachments | Not required for the first database baseline; private file storage may be added only after file type, size, retention, and access rules are finalized |
+| Notifications | In-app status/activity first; email notification provider and launch scope remain a later decision |
+| Billing | Separate product subscription; no bundled suite. Checkout, exact prices, trial length, and plan entitlements are not yet approved |
+| Hosting | GitHub + Vercel + Supabase direction; use free tiers where feasible and avoid paid add-ons without approval |
+| Data handling | Minimal data collection, private-by-default records, export/retention/deletion policy to be decided before customer launch |
+| Release quality | Migrations, automated tests, authorization tests, accessibility checks, and documented release/rollback required |
+| Launch readiness | Legal, privacy, security, support, billing, backup/recovery and customer-facing terms must be reviewed before accepting customer business data or payment |
+
+## 2. Request data baseline
+
+### Common fields
+- Request title (required)
+- Description/details
+- Request type
+- Priority: low, normal, high, urgent
+- Status
+- Creator/owner
+- Created, updated, submitted, due, and closed timestamps as applicable
+- Request number allocated safely by the database, unique within workspace
+
+### Type-specific fields
+- **Purchase:** vendor/supplier, item or purpose, amount, currency, needed-by date, justification
+- **Expense:** merchant/vendor, amount, currency, expense date, purpose, supporting details
+- **Leave:** leave category, start date, end date, reason, optional coverage note
+- **Document:** document type, purpose, needed-by date, reference or description
+- **General:** title, description, priority, due date, and relevant supporting information
+
+Amounts use fixed-precision numeric storage plus currency code, not floating point. Date ranges must be validated. Do not collect payment-card credentials or unnecessary sensitive personal information in free-text fields.
+
+Exact required/optional fields and validation messages must be confirmed during form UX review before implementation.
+
+## 3. Lifecycle baseline
+
+Proposed MVP statuses:
+- Draft
+- Submitted
+- In review
+- Returned
+- Approved
+- Rejected
+- Cancelled
+- Completed
+
+Rules:
+- Draft may be edited or cancelled by its creator.
+- Submitted requests enter review through a validated transition.
+- A request may be returned for correction, approved, or rejected by an authorized owner.
+- Returned requests may be corrected and resubmitted; preserve previous submission and decision history.
+- Approved requests may be marked completed.
+- Rejected, cancelled, and completed requests are terminal in MVP unless an explicit audited reopening feature is later approved.
+- Status changes must use trusted logic and create history events; clients must not directly set arbitrary statuses.
+
+## 4. Initial database scope
+
+First migration set should contain:
+1. Workspaces
+2. Request types
+3. Request templates
+4. Minimal workflow configuration
+5. Requests with approved typed fields
+6. Request decisions
+7. Tasks
+8. Activity events
+9. Constraints, indexes, RLS, and controlled request-number allocation
+
+Attachments and email delivery should be separate additions if approved. Use additive migrations and avoid destructive schema changes after user data exists.
+
+## 5. Implementation readiness checklist
+
+### Product and UX
+- [ ] Confirm one-workspace ownership and first-login workspace creation behavior
+- [ ] Review each request form's fields, required inputs, and validation
+- [ ] Confirm request number display format
+- [ ] Confirm returned-request edit/resubmission behavior
+- [ ] Confirm draft deletion and submitted-request archive policy
+- [ ] Review dashboard, request list, detail/review, tasks, templates, activity, reports, and settings screens
+- [ ] Ensure empty, loading, error, success, and confirmation states are designed
+
+### Security and data
+- [ ] Confirm auth recovery and MFA direction
+- [ ] Confirm workspace creation is tied to authenticated identity
+- [ ] Define RLS policies and cross-owner test cases
+- [ ] Prevent client spoofing of owner, creator, decision actor, workspace ID, and audit actor
+- [ ] Confirm sensitive-data warnings and data minimization
+- [ ] Decide export, retention, account deletion, and audit retention behavior
+- [ ] Confirm backup/restore expectations before production data
+
+### Engineering
+- [ ] Create a dedicated product repository only after explicit infrastructure/setup go-ahead
+- [ ] Create Supabase project only after explicit go-ahead; keep service-role secrets server-side
+- [ ] Create versioned SQL migration files and test on a disposable environment
+- [ ] Create app environments and secrets without committing credentials
+- [ ] Add unit, integration, RLS, and end-to-end tests
+- [ ] Add automated lint/type/build checks and release notes
+- [ ] Validate rollback/recovery and deployment procedure
+
+### Commercial and launch readiness
+- [ ] Decide free trial duration and conversion behavior
+- [ ] Define prices, plan entitlements, seat limits, and usage limits
+- [ ] Choose checkout and subscription provider only after pricing/launch needs are known
+- [ ] Review privacy policy, terms, refund/cancellation terms, and legal entity details
+- [ ] Define support channel, hours, and any response commitments
+- [ ] Confirm product support and operational costs are sustainable
+
+## 6. Suggested build sequence
+
+1. Approve UX and form data baseline.
+2. Create dedicated repo and Supabase/Vercel setup when explicitly authorized.
+3. Implement authentication and private workspace bootstrap.
+4. Implement and test schema, migrations, RLS, and request numbering.
+5. Build request forms, list, detail, and lifecycle transitions.
+6. Build review/decision flow and append-only history.
+7. Build tasks, templates, dashboard, activity, and basic reports.
+8. Harden validation, permissions, error states, accessibility, and recovery.
+9. Run internal acceptance tests using non-customer test data.
+10. Review launch/legal/commercial requirements before any public customer onboarding.
+
+## 7. Approval boundary
+
+The MVP planning baseline is recorded. Before the next step, the owner must explicitly authorize whether to:
+- create the dedicated Workflow & Approvals GitHub repository;
+- create its Supabase project;
+- create its Vercel project;
+- begin application code and database migrations.
+
+No accounts, projects, services, production data, or app code are created merely by approving this document.
