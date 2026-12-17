@@ -244,3 +244,8 @@ Each product detail page links to its matching specification. The documents cove
 The repository now includes [ARCHITECTURE.md](ARCHITECTURE.md), a proposed shared engineering baseline for all five independent products. It covers product isolation and deployment, authentication/workspaces, database migrations and integrity, RLS authorization, file storage, notifications, business audit history, diagnostic logs, security, backups and recovery, separate subscriptions and entitlements, accessibility, testing, deployment/release practices, cost controls, product data boundaries, unresolved decisions, and the staged implementation sequence.
 
 The architecture is a planning document, not evidence that these controls or services have been implemented. Review and approve it alongside the product functional specifications before creating the first product's dedicated infrastructure.
+
+
+## Technical decision register
+
+The repository includes [DECISION_REGISTER.md](DECISION_REGISTER.md), a proposed technical decision register covering the application stack, backend, product isolation, initial workspace model, authentication, MFA, authorization, file uploads, notifications, audit history, backups, billing, support commitments, hosting region, testing/release quality, data retention, and legal/privacy readiness. It separates recommendations from open owner decisions and identifies the approval gates before the first product's implementation.
