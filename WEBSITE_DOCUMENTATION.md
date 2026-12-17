@@ -159,7 +159,10 @@ The marketing website is static and does not currently need Supabase. A separate
 
 ## Contact
 
-Public website contact address: one5systems@gmail.com
+Public contact details:
+- Email: operations@one5systems.com
+- Telephone: +92 333 8211011
+- WhatsApp: +92 312 8211011
 
 ## Operating principles
 
