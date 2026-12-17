@@ -97,6 +97,13 @@ The Resources page includes practical, product-independent planning guides cover
 
 Each guide links to the relevant product information where appropriate. Product-specific help documentation will be added as each product approaches release. The pages distinguish current guidance from future product functionality and do not imply that unreleased features are available.
 
+
+## Company and FAQ content
+
+The About page explains the company's purpose, independent-product philosophy, operating principles, five-product vision and staged development approach. It avoids publishing unverified corporate details such as a registered address, founding date, customer count or customer results.
+
+The FAQ page groups current answers into company information, products and roadmap, pricing and subscriptions, and support/security/account access. It distinguishes planned commercial terms from confirmed availability, makes clear that the marketing site does not currently offer customer sign-in or checkout, and directs visitors to the relevant policy and information pages. Product-specific privacy and security details must be reviewed and published before customer business data is collected.
+
 ## Customer and policy information
 
 The website includes separate information pages for customer support, subscription and billing expectations, and cookies. These pages describe the current pre-launch state; they do not represent an active checkout, paid subscription, product support SLA, or final legal advice. Privacy and service terms remain publication placeholders pending review of the actual operating entity, providers, product data practices and commercial terms.
