@@ -259,3 +259,8 @@ The repository now includes [specifications/workflow-approvals-implementation-bl
 ## Workflow & Approvals database design and migration plan
 
 The repository now includes [specifications/workflow-approvals-database-design.md](specifications/workflow-approvals-database-design.md), a proposed PostgreSQL/Supabase schema and migration plan for the first product. It outlines core tables and relationships, typed request data, constraints and indexes, RLS/authorization requirements, request lifecycle, migration order, test/acceptance matrix, rollback and recovery safeguards, and decisions still requiring approval. It is a design proposal only; no Supabase project or migration has been created or applied.
+
+
+## Workflow & Approvals MVP decision and setup checklist
+
+[specifications/workflow-approvals-mvp-setup-checklist.md](specifications/workflow-approvals-mvp-setup-checklist.md) records the approved planning baseline for the first product: owner-only private workspace, five request types, one-step review, core tasks/templates/history, product-isolated infrastructure, RLS and test requirements, lifecycle rules, and a staged build checklist. Approval of the baseline does not itself authorize creating repositories, cloud projects, services, or application code; those remain explicit execution gates.
