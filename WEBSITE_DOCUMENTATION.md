@@ -36,6 +36,21 @@ one5systems-website/
 │   ├── one5-logo.webp
 │   └── one5-favicon.webp
 ├── index.html
+├── products.html
+├── pricing.html
+├── solutions.html
+├── about.html
+├── resources.html
+├── contact.html
+├── faq.html
+├── privacy.html
+├── terms.html
+├── products/
+│   ├── workflow-approvals.html
+│   ├── helpdesk-support.html
+│   ├── field-service.html
+│   ├── inventory-orders.html
+│   └── booking-appointments.html
 ├── styles.css
 ├── 404.html
 ├── favicon.svg  (legacy file; not referenced by the page)
@@ -59,6 +74,10 @@ The current design uses an editorial, expressive visual style with:
 - Reduced-motion handling for visitors who request reduced animation.
 - Visible keyboard focus states and a skip-to-content link.
 - A branded 404 page for unknown routes.
+
+## Product detail pages
+
+Each of the five products has a dedicated detail page under `products/`. Pages describe the intended product direction and clearly label products that are not yet available. The primary navigation, including the Home link, is consistent across the product pages.
 
 ## Main page sections
 
