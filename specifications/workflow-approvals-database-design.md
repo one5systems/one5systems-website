@@ -53,7 +53,7 @@ The following is a design outline, not production SQL. Exact migration SQL must 
 - `user_id uuid references auth.users(id) on delete restrict` — null while invitation is pending; populated only after verified acceptance.
 - `email text not null` — normalized invited/member email; restrict visibility to users with membership-management permission.
 - `role text not null` — owner, admin, member. Approval authority is derived from active workflow-stage assignments, not a mutually exclusive membership role.
-- `status text not null` — invited, active, revoked.
+- `status text not null` — invited, active, revoked, expired. Expiry is enforced by the acceptance operation even if a background job has not yet marked the row expired.
 - `invitation_token_hash text` — cryptographic hash only; never persist or log raw invitation tokens.
 - `invitation_expires_at timestamptz` — 7-day expiry from issue/resend.
 - `invited_by uuid references auth.users(id) on delete restrict`
