@@ -95,14 +95,14 @@ Status transitions must be controlled by the workflow. A request must not become
 ### First-release multi-user model
 Multi-user collaboration is included from the first development release. Each subscription owns one private workspace. The owner invites members; there is no public workspace directory or unrestricted self-service joining. The owner counts toward the plan's active-member allowance.
 
-**Approved permission and visibility model:** separate workspace roles from approval authority. Request visibility is private by default; membership in a workspace does not grant blanket access to every request.
+**Approved permission and visibility model:** separate workspace roles from approval authority. Request visibility is private by default; membership in a workspace does not grant blanket access to every request. Explicit request-sharing controls are excluded from v1 to keep access rules clear and secure.
 - **Owner:** full workspace control, billing authority, member management and visibility of all workspace requests; ownership cannot be transferred by an admin.
-- **Workspace Admin:** available on Professional and Business; manage members, settings, templates and workflows, but does not automatically receive access to request contents, transfer ownership, control billing ownership or approve requests. Request access must be separately authorised through an explicit assignment or share.
-- **Member:** create and track their own requests, manage their own drafts, and view requests explicitly shared with them. They cannot browse other members' private requests.
+- **Workspace Admin:** available on Professional and Business; manage members, settings, templates and workflows, but does not automatically receive request-content access, transfer ownership, control billing ownership or approve requests. Admins see request content only when they are the requester or an active assigned approver.
+- **Member:** create and track their own requests and manage their own drafts. They cannot browse other members' private requests.
 - **Assigned approver:** a member assigned to the active workflow stage may view the request and the information necessary to decide it while that assignment is active. Approval authority comes from the stage assignment, not the workspace role.
-- **Other members:** no request-content access unless explicitly shared or assigned.
+- **Other members:** no request-content access unless they are the requester, owner or active assigned approver.
 
-A user may be both a requester and an approver on different requests. Admin status alone never grants approval authority. Enforce every visibility and action rule server-side and in RLS; never rely on hidden UI controls. No user may approve outside their assigned stage.
+A user may be both a requester and an approver on different requests. Admin status alone never grants approval authority. Dashboard cards, request lists, search, activity history, reports, exports, task details, comments, notifications and attachment links must apply the same request-level visibility rules; aggregate metrics must not reveal another member's private request data. Enforce every visibility and action rule server-side and in RLS; never rely on hidden UI controls. No user may approve outside their assigned stage.
 
 ### Invitation and membership lifecycle (approved baseline)
 1. The Owner may invite a person by email as a Member, and may grant Workspace Admin only on Professional or Business. A Workspace Admin may invite and revoke Members, but may not invite, promote or demote Workspace Admins, change the Owner, or change billing ownership. Members and approvers cannot invite people.
@@ -114,7 +114,7 @@ A user may be both a requester and an approver on different requests. Admin stat
 7. Removing a member immediately ends workspace access, including request, task, attachment, report and activity access. Keep their authored requests, decisions and audit history; do not delete historical records. Revoke their active stage assignments and require the Owner/Admin to assign a replacement before affected workflows can proceed. A removed person can rejoin only through a new invitation and fresh acceptance.
 8. The Owner cannot remove themselves or transfer ownership through the member-management screen. Ownership transfer is outside MVP.
 
-The product must support the invitation and acceptance experience from the first multi-user release. The email delivery provider remains a separate launch decision; do not expose or log raw invitation tokens.
+**Invitation journey:** an authorised inviter enters the invitee's email and permitted role; the system normalizes the address, checks inviter permission and plan eligibility, then creates a pending invitation and sends a neutral invitation email containing a one-time link. The invitee opens the link, signs in or creates an account, verifies the exact invited email, reviews workspace name and offered role, and explicitly accepts. Acceptance revalidates token state, email match, inviter/workspace status and seat availability atomically; success creates active membership and consumes the token. Errors clearly distinguish expired/revoked invitation, wrong signed-in email, already accepted invite and workspace seat limit, without leaking workspace data to unauthorised visitors. The inviter can see pending/accepted/expired/revoked status and resend or revoke pending invites. The email delivery provider remains a separate launch decision; do not expose or log raw invitation tokens.
 
 ## 7. Notifications
 
