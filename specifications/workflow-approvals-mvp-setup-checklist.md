@@ -1,6 +1,6 @@
 # Workflow & Approvals — MVP Decisions and Setup Checklist
 
-**Status:** Owner-approved MVP baseline; setup and implementation checklist  
+**Status:** Owner-approved multi-user first-release planning baseline; setup and implementation checklist  
 **Product:** ONE5 Systems Workflow & Approvals  
 **Scope:** First independently sold ONE5 SaaS product  
 **Important:** This approval establishes the planning baseline. It does not authorize creating external infrastructure, deploying code, purchasing services, or collecting customer data. Those actions remain separate execution steps.
@@ -11,13 +11,13 @@
 |---|---|
 | Product strategy | Workflow & Approvals is the first product; build and validate it before starting another product |
 | Product isolation | Dedicated repository, Vercel project, and Supabase project; no shared customer database with other ONE5 products |
-| First release user model | Single owner, single private workspace; no multi-user collaboration or public signup |
+| First release user model | Multi-user from first development release; one private workspace per subscription; owner-managed invitations; no public workspace directory or unrestricted joining |
 | Authentication | Supabase Auth; owner signs in to a private application |
 | Authorization | PostgreSQL RLS plus trusted server/database logic; never UI-only security |
 | Request categories | Purchase, expense, leave, document, and general business requests |
 | Workflow | MVP supports one owner review/decision step; complex multi-step, parallel, delegated, or conditional approvals are deferred |
 | Request history | Submitted requests, decisions, and activity history are preserved; ordinary product actions do not erase audit history |
-| Tasks | Basic task/follow-up records; owner-only in MVP |
+| Tasks | Basic task/follow-up records assignable to authorised workspace members |
 | Templates | Basic request templates; deactivate rather than delete when historical references exist |
 | Attachments | Not required for the first database baseline; private file storage may be added only after file type, size, retention, and access rules are finalized |
 | Notifications | In-app status/activity first; email notification provider and launch scope remain a later decision |
@@ -89,7 +89,8 @@ Attachments and email delivery should be separate additions if approved. Use add
 ## 5. Implementation readiness checklist
 
 ### Product and UX
-- [ ] Confirm one-workspace ownership and first-login workspace creation behavior
+- [ ] Confirm one-workspace-per-subscription ownership and secure first-workspace creation
+- [ ] Confirm workspace member visibility policy and role/approval-assignment semantics
 - [ ] Review each request form's fields, required inputs, and validation
 - [ ] Confirm request number display format
 - [ ] Confirm returned-request edit/resubmission behavior
@@ -100,8 +101,9 @@ Attachments and email delivery should be separate additions if approved. Use add
 ### Security and data
 - [ ] Confirm auth recovery and MFA direction
 - [ ] Confirm workspace creation is tied to authenticated identity
-- [ ] Define RLS policies and cross-owner test cases
-- [ ] Prevent client spoofing of owner, creator, decision actor, workspace ID, and audit actor
+- [ ] Define RLS policies and cross-workspace, cross-member, role-escalation and approval-assignment test cases
+- [ ] Prevent client spoofing of owner, member, creator, decision actor, workspace ID, and audit actor
+- [ ] Test invitation expiry, single-use tokens, revocation and concurrent seat-limit enforcement
 - [ ] Confirm sensitive-data warnings and data minimization
 - [ ] Decide export, retention, account deletion, and audit retention behavior
 - [ ] Confirm backup/restore expectations before production data
@@ -138,7 +140,7 @@ Attachments and email delivery should be separate additions if approved. Use add
 
 ## 7. Approval boundary
 
-The MVP planning baseline is recorded. Before the next step, the owner must explicitly authorize whether to:
+The multi-user product direction is approved for the first development release. Before infrastructure creation and implementation, the owner must separately authorize whether to:
 - create the dedicated Workflow & Approvals GitHub repository;
 - create its Supabase project;
 - create its Vercel project;
