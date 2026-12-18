@@ -267,3 +267,14 @@ Do not begin the other four products in parallel before the first product milest
 - Invitation and membership lifecycle is approved; trial activation, subscription-state handling and public self-service checkout remain open.
 
 **Document control:** This blueprint is a planning baseline. Changes affecting scope, cost, security, or data handling require approval and should be recorded before implementation.
+
+## 13. Recommended lifecycle, reports and notifications
+
+- Allocate workspace/year request numbers transactionally; proposed display format `REQ-YYYY-000001`, using workspace timezone for year.
+- Permit requester draft edit/delete; retain submitted records. Returned requests are corrected and resubmitted with a new version/submission event, retaining previous decisions and comments.
+- Archive terminal requests as a reversible visibility change, not a hard delete.
+- Support standalone and request-linked tasks; linked request content remains protected by request-level access.
+- Owner reports are workspace-wide; members see their own data; Admin sees safe non-identifying aggregates only. No private request drill-down without requester/active approver access.
+- Use typed request forms and controlled general fields; defer arbitrary logic, branching, scripting and external hooks.
+- Reject/Return require decision reasons; approval comment optional. Requester can cancel in-flight request; Owner may cancel in-flight request with a recorded reason. Final decisions are terminal.
+- In-app notification events are in MVP; email provider choice and sender verification are deferred until launch planning.
