@@ -47,7 +47,28 @@ The following is a design outline, not production SQL. Exact migration SQL must 
 - `updated_at timestamptz not null default now()`
 - Unique owner constraint if MVP guarantees one workspace per owner.
 
-### workspace_members\n- `id uuid primary key`\n- `workspace_id uuid not null references workspaces(id) on delete restrict`\n- `user_id uuid references auth.users(id) on delete restrict` — null until invitation accepted\n- `email text not null` — normalized for invitation matching; minimise exposure in member listings\n- `role text not null` — owner, admin, member. Approval authority is derived from active workflow-stage assignments, not a mutually exclusive membership role.\n- `status text not null` — invited, active, revoked\n- `invitation_token_hash text` — store only a cryptographic hash; never store raw invitation tokens\n- `invitation_expires_at timestamptz`\n- `joined_at timestamptz`\n- `created_at timestamptz not null default now()`\n- Unique active membership per `(workspace_id, user_id)` and safe invitation uniqueness. Enforce plan seat limits transactionally when invitations are accepted. The owner membership is created during workspace bootstrap and cannot be removed while it owns the workspace.\n\n### request_types
+### workspace_members
+- `id uuid primary key`
+- `workspace_id uuid not null references workspaces(id) on delete restrict`
+- `user_id uuid references auth.users(id) on delete restrict` — null while invitation is pending; populated only after verified acceptance.
+- `email text not null` — normalized invited/member email; restrict visibility to users with membership-management permission.
+- `role text not null` — owner, admin, member. Approval authority is derived from active workflow-stage assignments, not a mutually exclusive membership role.
+- `status text not null` — invited, active, revoked.
+- `invitation_token_hash text` — cryptographic hash only; never persist or log raw invitation tokens.
+- `invitation_expires_at timestamptz` — 7-day expiry from issue/resend.
+- `invited_by uuid references auth.users(id) on delete restrict`
+- `joined_at timestamptz`
+- `removed_at timestamptz`
+- `created_at timestamptz not null default now()`
+- `updated_at timestamptz not null default now()`
+- Enforce one current pending invitation per normalized email/workspace and one active membership per user/workspace. Reissue rotates the token hash and expiry; revoke clears/inactivates the token. Expired/revoked tokens cannot be accepted.
+- Acceptance must require an authenticated, verified account whose verified email exactly matches the invitation email. It must lock/check the workspace entitlement and active-member count transactionally before changing status to active and setting `user_id`/ `joined_at`.
+- Pending invitations do not reserve seats. If acceptance finds no available seat, it fails without changing membership state; the invitation remains pending until expiry or revocation.
+- Owner is represented as an active owner membership and consumes one seat. Owner membership cannot be revoked, removed or demoted in MVP.
+- Only Owner may grant/revoke Admin. Admin may invite/revoke Members only and may not manage Owner/Admin accounts. Members cannot invite or manage other members.
+- Removing a member sets status to revoked and `removed_at`; it does not delete authored requests, decisions or audit history. Remove their active approval-stage assignments through a trusted operation and require reassignment. A removed user must accept a new invitation to rejoin.
+
+### request_types
 - `id uuid primary key`
 - `workspace_id uuid not null references workspaces(id) on delete restrict`
 - `code text not null` — controlled values: purchase, expense, leave, document, general
