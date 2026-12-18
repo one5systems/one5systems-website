@@ -20,7 +20,7 @@ Initial commercial release:
 - Approved private-by-default request visibility: Owner can view all workspace requests; a Member can view their own requests and explicitly shared requests; an assigned approver can view requests assigned to their active approval stage and the information needed to decide; other members cannot browse private requests.
 - Workspace Admin (Professional and Business) can manage members, settings, templates and workflows, but admin status alone grants neither request-content access nor approval authority. Request access is separately authorised; approval authority is granted by assignment to a workflow stage.
 - A person may submit requests and approve different requests assigned to them. Workspace role and approval assignment are separate permissions.
-- No open public workspace directory, cross-customer access, or unrestricted self-service invitations. Owner/admin controls invitations and seat removal.
+- No open public workspace directory, cross-customer access, or unrestricted self-service invitations. Owner controls all invitations and Admin-role changes; Workspace Admin may invite/remove Members only, subject to the approved invitation lifecycle.
 - Enforce the active-member entitlement server-side. A workspace cannot activate more members than its plan allows.
 - Preserve workspace-scoped records, actor identity and append-only decision history.
 
@@ -248,7 +248,7 @@ Do not begin the other four products in parallel before the first product milest
 ## 12. Decisions required before implementation
 
 - Confirm stack and project template.
-- Confirm the multi-user workspace and role matrix, and whether one workspace per subscription remains the launch rule.
+- Multi-user, one private workspace per subscription, role separation and private-by-default request visibility are approved planning decisions; preserve them in implementation.
 - Confirm email/password and verified-email policy.
 - Decide MFA requirement.
 - Select hosting/database region after target-market and provider review.
@@ -257,7 +257,7 @@ Do not begin the other four products in parallel before the first product milest
 - Confirm audit events and export scope.
 - Confirm backup, recovery, retention, and deletion process.
 - Approve final v1 request types and fields.
-- Decide whether v1 needs a configurable workflow builder or can begin with a fixed owner review.
-- Confirm invitation policy, trial activation, subscription state, and no public self-service checkout until payment integration is approved.
+- Build the guided sequential Workflow Builder in v1; enforce stage limits by plan and assign each stage to an active member.
+- Invitation and membership lifecycle is approved; trial activation, subscription-state handling and public self-service checkout remain open.
 
 **Document control:** This blueprint is a planning baseline. Changes affecting scope, cost, security, or data handling require approval and should be recorded before implementation.
