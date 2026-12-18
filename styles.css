@@ -169,3 +169,19 @@ section[id]{scroll-margin-top:96px}
 .family-note-link:focus-visible{outline:2px solid var(--blue);outline-offset:5px;border-radius:2px}
 .family-note-link b{font:600 15px 'Space Grotesk';letter-spacing:-.03em}
 @media(max-width:760px){.family-note-link b{font-size:13px}}
+
+/* Tablet and mobile navigation: preserve every destination without compressing the header. */
+@media(max-width:900px){
+  .nav{height:auto;min-height:70px;padding:8px 18px;flex-wrap:wrap;row-gap:2px;align-content:center}
+  .nav .logo{flex:0 0 112px;width:112px;height:58px}
+  .nav .nav-cta{margin-left:auto;flex:0 0 auto}
+  .nav nav{order:3;flex:0 0 100%;width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;white-space:nowrap;gap:22px;margin:0;padding:7px 0 5px}
+  .nav nav::-webkit-scrollbar{display:none}
+  .nav nav a{flex:0 0 auto;font-size:11px;white-space:nowrap}
+  section[id]{scroll-margin-top:112px}
+}
+@media(max-width:360px){
+  .nav{padding-left:12px;padding-right:12px}
+  .nav nav{gap:20px}
+  .nav nav a{font-size:10px}
+}
