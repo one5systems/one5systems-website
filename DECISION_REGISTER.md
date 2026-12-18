@@ -207,3 +207,17 @@ Before app implementation:
 5. Then create the first product's dedicated resources and scaffold.
 
 **Decision log:** Add a date, decision owner, selected option, rationale, and any consequence for each approved or changed decision.
+
+## TDR-21 — Authentication and data protection baseline
+
+**Recommended baseline for planning (not yet owner-approved):**
+- Supabase Auth email/password; verified email required before workspace access; secure password reset; neutral errors that do not reveal account existence.
+- MFA optional for initial development, encouraged for users; assess a mandatory MFA policy before commercial launch based on supported UX and recovery testing.
+- Private request attachments may be included in v1 because purchase, expense and document review use cases need supporting evidence. Initial file allowlist: PDF, JPG/JPEG, PNG, DOCX and XLSX; 10 MB per file cap; enforce type and size server-side, inspect actual file signature where feasible, use private buckets and short-lived authorised download links. No public object URLs. Per-request file count/storage quotas remain to be set before implementation.
+- Preserve submitted requests, decisions and security-relevant activity events while the workspace exists. Ordinary users cannot alter or erase decision/audit records. Audit events should avoid storing passwords, raw tokens, unnecessary sensitive data or full attachment contents.
+- Provide an owner-initiated structured export of workspace records and attachment manifest; access-check export generation and download, and record the export event.
+- Before workspace/account deletion, require owner confirmation, warn about irreversible deletion, offer an export, revoke sessions/invitations and define a documented grace/retention period. Exact deletion schedule and legally required retention must be reviewed before commercial launch; do not promise immediate erasure from provider backups without verified capability.
+- Free-tier backups are not assumed to provide production-grade recovery. Verify Supabase plan behavior, limits and backup availability; maintain a documented owner-controlled export and test restore procedure before accepting customer business data.
+- Do not claim an RPO/RTO, guaranteed backups or a data residency commitment until the chosen plan and deployment are verified.
+
+These choices reduce exposure while keeping the MVP scope manageable. Attachment quotas, retention schedule, backup policy and commercial MFA enforcement remain open pending technical verification and owner approval.
