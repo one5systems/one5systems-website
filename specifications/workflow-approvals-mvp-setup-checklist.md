@@ -15,7 +15,7 @@
 | Authentication | Supabase Auth; owner signs in to a private application |
 | Authorization | PostgreSQL RLS plus trusted server/database logic; never UI-only security |
 | Request categories | Purchase, expense, leave, document, and general business requests |
-| Workflow | MVP supports one owner review/decision step; complex multi-step, parallel, delegated, or conditional approvals are deferred |
+| Workflow | Sequential approval stages assigned to active members; Starter 1 stage, Professional 3, Business 5. Conditional, parallel, delegated and automated escalation are deferred |
 | Request history | Submitted requests, decisions, and activity history are preserved; ordinary product actions do not erase audit history |
 | Tasks | Basic task/follow-up records assignable to authorised workspace members |
 | Templates | Basic request templates; deactivate rather than delete when historical references exist |
@@ -23,7 +23,7 @@
 | Notifications | In-app status/activity first; email notification provider and launch scope remain a later decision |
 | Billing | Separate product subscription; no bundled suite. Checkout, exact prices, trial length, and plan entitlements are not yet approved |
 | Hosting | GitHub + Vercel + Supabase direction; use free tiers where feasible and avoid paid add-ons without approval |
-| Data handling | Minimal data collection, private-by-default records, export/retention/deletion policy to be decided before customer launch |
+| Data handling | Minimal data collection, private-by-default request visibility, invitation-only membership, export/retention/deletion policy to be decided before customer launch |
 | Release quality | Migrations, automated tests, authorization tests, accessibility checks, and documented release/rollback required |
 | Launch readiness | Legal, privacy, security, support, billing, backup/recovery and customer-facing terms must be reviewed before accepting customer business data or payment |
 
@@ -90,7 +90,8 @@ Attachments and email delivery should be separate additions if approved. Use add
 
 ### Product and UX
 - [ ] Confirm one-workspace-per-subscription ownership and secure first-workspace creation
-- [ ] Confirm workspace member visibility policy and role/approval-assignment semantics
+- [x] Confirm private-by-default request visibility and separate workspace roles from approval-stage authority
+- [x] Define owner/admin invitation permissions, verified-email acceptance, 7-day single-use invitations, revocation, and removal behavior
 - [ ] Review each request form's fields, required inputs, and validation
 - [ ] Confirm request number display format
 - [ ] Confirm returned-request edit/resubmission behavior
@@ -103,7 +104,7 @@ Attachments and email delivery should be separate additions if approved. Use add
 - [ ] Confirm workspace creation is tied to authenticated identity
 - [ ] Define RLS policies and cross-workspace, cross-member, role-escalation and approval-assignment test cases
 - [ ] Prevent client spoofing of owner, member, creator, decision actor, workspace ID, and audit actor
-- [ ] Test invitation expiry, single-use tokens, revocation and concurrent seat-limit enforcement
+- [ ] Test invitation expiry, exact-email verification, single-use token replay, resend token rotation, revocation, role escalation denial, member removal, approval reassignment and concurrent seat-limit enforcement
 - [ ] Confirm sensitive-data warnings and data minimization
 - [ ] Decide export, retention, account deletion, and audit retention behavior
 - [ ] Confirm backup/restore expectations before production data
