@@ -21,7 +21,7 @@
 | TDR-11 | Audit history | Append-oriented business activity history for key state changes | Proposed |
 | TDR-12 | Backups | Verify provider plan, export strategy and restoration process before real customer data | Open |
 | TDR-13 | Billing | No checkout until plans, provider, tax/refund/cancellation rules and entitlements are approved | Open |
-| TDR-14 | Plans | Starter, Professional, Business, Enterprise names may remain illustrative; exact prices/features/limits undecided | Open |
+| TDR-14 | Plans and Workflow & Approvals entitlements | Approved price book: Starter $12, Professional $29, Business $59 monthly; annual at 10× monthly; 14-day Professional trial, no card/no auto-charge; numerical limits below | Approved for product planning; checkout/provider/legal terms open |
 | TDR-15 | Product support | Publish only support channels and response commitments actually staffed | Proposed |
 | TDR-16 | Hosting region | Choose after reviewing user/customer geography, latency, data obligations and provider options | Open |
 | TDR-17 | Testing | Unit, integration, RLS/security, critical end-to-end, migration and responsive/accessibility tests | Proposed |
@@ -146,12 +146,13 @@ Do not advertise backup frequency, retention, or recovery time until the actual 
 
 ## TDR-13/14 — Billing, trials, plans, and entitlements
 
-**Recommendation:** Keep the first product in private testing without live checkout. Decide commercial model after the product's scope, value, operating cost, and target customer are better understood.
+**Decision:** The launch price book and Workflow & Approvals numerical plan entitlements are approved for product planning. Keep checkout closed until provider, tax, renewal, cancellation, refund, failed-payment and legal terms are approved and implemented.
 
-Before billing is built, approve:
-- Price and currency.
-- Trial duration and conversion behavior.
-- Limits and feature entitlements per tier.
+Before billing is built, confirm and approve implementation details:
+- Payment provider and supported customer regions.
+- Tax, invoice, refund, cancellation, renewal, failed-payment and grace-period rules.
+- Billing webhook validation and reconciliation.
+- Trial eligibility/repeat rules and subscription-state UX.
 - Payment provider and supported customer regions.
 - Tax, invoice, refund, cancellation, renewal, failed-payment and grace-period rules.
 - Billing webhook validation and reconciliation.
