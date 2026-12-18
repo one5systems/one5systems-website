@@ -40,7 +40,7 @@
 
 **Enterprise:** negotiated user and volume limits, migration/onboarding only if separately scoped, and additional governance only where implemented.
 
-**Important implementation change:** the earlier owner-only MVP blueprint is not sufficient for these packages. Before commercial launch, build multi-user workspace membership, invitations, requester/reviewer roles, secure access control, and multi-actor audit history. The first internal prototype may remain owner-only, but it must not be sold as a multi-user paid product.
+**Implementation baseline:** Multi-user workspace membership, owner-managed invitations, requester/reviewer roles, private-by-default access control and multi-actor audit history are required from the first development release. This aligns the approved product scope with the published package model; no owner-only prototype is the implementation target.
 
 ## 3. Helpdesk & Support
 
