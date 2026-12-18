@@ -23,7 +23,7 @@
 | Notifications | In-app status/activity first; email notification provider and launch scope remain a later decision |
 | Billing | Separate product subscription; no bundled suite. Checkout, exact prices, trial length, and plan entitlements are not yet approved |
 | Hosting | GitHub + Vercel + Supabase direction; use free tiers where feasible and avoid paid add-ons without approval |
-| Data handling | Minimal data collection, private-by-default request visibility, invitation-only membership, export/retention/deletion policy to be decided before customer launch |
+| Data handling | Minimal data collection, private-by-default request visibility, invitation-only membership, no ad-hoc request sharing in v1, export/retention/deletion policy to be decided before customer launch |
 | Release quality | Migrations, automated tests, authorization tests, accessibility checks, and documented release/rollback required |
 | Launch readiness | Legal, privacy, security, support, billing, backup/recovery and customer-facing terms must be reviewed before accepting customer business data or payment |
 
@@ -92,6 +92,8 @@ Attachments and email delivery should be separate additions if approved. Use add
 - [ ] Confirm one-workspace-per-subscription ownership and secure first-workspace creation
 - [x] Confirm private-by-default request visibility and separate workspace roles from approval-stage authority
 - [x] Define owner/admin invitation permissions, verified-email acceptance, 7-day single-use invitations, revocation, and removal behavior
+- [x] Define invitation acceptance journey, token rotation, seat-capacity failure, and privacy-safe errors
+- [x] Confirm ad-hoc request sharing is excluded from v1; requester/owner/active approver visibility only
 - [ ] Review each request form's fields, required inputs, and validation
 - [ ] Confirm request number display format
 - [ ] Confirm returned-request edit/resubmission behavior
