@@ -104,6 +104,18 @@ Multi-user collaboration is included from the first development release. Each su
 
 A user may be both a requester and an approver on different requests. Admin status alone never grants approval authority. Enforce every visibility and action rule server-side and in RLS; never rely on hidden UI controls. No user may approve outside their assigned stage.
 
+### Invitation and membership lifecycle (approved baseline)
+1. The Owner may invite a person by email as a Member, and may grant Workspace Admin only on Professional or Business. A Workspace Admin may invite and revoke Members, but may not invite, promote or demote Workspace Admins, change the Owner, or change billing ownership. Members and approvers cannot invite people.
+2. Invitations are addressed to one normalized email address. There are no public invite links, workspace discovery or open registration into a workspace.
+3. An invitation is valid for 7 days, is single-use and is bound to the invited email address. Store only a cryptographic token hash. The invitee must sign in or create an account, verify that exact email address, and explicitly accept the invitation.
+4. Creating or pending an invitation does not consume an active-member seat. Acceptance must re-check the current plan and available seats transactionally. If the workspace is full, acceptance is blocked with a clear explanation; no existing member is removed automatically. The invitation remains pending until it expires or is revoked, and the owner/admin can free a seat or change the plan before the invitee retries.
+5. Resending an invitation invalidates the previous token and issues a new single-use token with a fresh 7-day expiry. The inviter may revoke a pending invitation at any time. Expired or revoked tokens cannot be used.
+6. The inviter can cancel a pending invitation. The Owner may change any member role or remove any non-owner member. A Workspace Admin may remove Members only; they cannot remove the Owner or another Admin. Only the Owner can grant/revoke the Admin role.
+7. Removing a member immediately ends workspace access, including request, task, attachment, report and activity access. Keep their authored requests, decisions and audit history; do not delete historical records. Revoke their active stage assignments and require the Owner/Admin to assign a replacement before affected workflows can proceed. A removed person can rejoin only through a new invitation and fresh acceptance.
+8. The Owner cannot remove themselves or transfer ownership through the member-management screen. Ownership transfer is outside MVP.
+
+The product must support the invitation and acceptance experience from the first multi-user release. The email delivery provider remains a separate launch decision; do not expose or log raw invitation tokens.
+
 ## 7. Notifications
 
 Potential in-app and email events:
