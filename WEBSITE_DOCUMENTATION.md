@@ -38,6 +38,7 @@ one5systems-website/
 ├── index.html
 ├── products.html
 ├── pricing.html
+├── pricing/ (15 individual product/plan detail pages)
 ├── solutions.html
 ├── about.html
 ├── resources.html
@@ -81,6 +82,11 @@ The current design uses an editorial, expressive visual style with:
 ## Product detail pages
 
 Each of the five products has a dedicated detail page under `products/`. Pages describe the intended product direction and clearly label products that are not yet available. The primary navigation, including the Home link, is consistent across the product pages.
+
+## Pricing plan detail pages
+
+The pricing overview contains 15 package cards: Starter, Professional and Business for each of the five independent products. Every card links to a dedicated static page under `pricing/`. Each page presents monthly and annual pricing, the billing unit, plan-specific inclusions or the current definition status, usage/limit information where confirmed, exclusions and an enquiry route. Workflow & Approvals has defined package entitlements. For Helpdesk & Support, Field Service Management, Inventory & Orders, and Booking & Appointments, feature allocations and capacity limits remain unconfirmed and are explicitly labelled as such; proposed product-level scope is not presented as a confirmed tier entitlement.
+
 
 
 ## Solutions and resources
@@ -141,7 +147,8 @@ The marketing website is static and does not currently need Supabase. A separate
 
 ## Search, sharing and browser metadata
 
-- Descriptive page title and meta description.
+- Descriptive page title and meta description on public content pages.
+- Individual plan-detail pages are included in the XML sitemap.
 - Canonical URL currently points to the Vercel preview domain and must be changed when a custom domain is selected.
 - Open Graph and X/Twitter summary metadata.
 - PNG/WebP-compatible favicon reference using `assets/one5-favicon.webp`.
