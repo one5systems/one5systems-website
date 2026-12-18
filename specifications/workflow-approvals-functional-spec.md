@@ -1,6 +1,6 @@
 # Workflow & Approvals — Functional Specification
 
-**Document status:** Owner-approved planning baseline (multi-user first release; detailed permission semantics remain subject to final UX/security review)  
+**Document status:** Owner-approved planning baseline (multi-user first release; private-by-default request visibility approved)  
 **Product position:** Product 01 — first in development  
 **Initial operating model:** One private workspace per subscription, with owner-managed members and role-based access  
 **Commercial status:** Planned launch packages are defined in `/pricing.html`; applications are not yet available for purchase.
@@ -95,13 +95,14 @@ Status transitions must be controlled by the workflow. A request must not become
 ### First-release multi-user model
 Multi-user collaboration is included from the first development release. Each subscription owns one private workspace. The owner invites members; there is no public workspace directory or unrestricted self-service joining. The owner counts toward the plan's active-member allowance.
 
-**Recommended permission model:** separate workspace roles from approval authority so a member can submit requests and also approve requests assigned to them.
-- **Owner:** full workspace control, billing authority, member management and all workspace records; ownership cannot be transferred by an admin.
-- **Workspace Admin:** available on Professional and Business; manage members and workspace configuration, but cannot transfer ownership or control billing ownership. Admin status does not automatically grant approval authority.
-- **Member:** create and track requests, manage own drafts, and access records permitted by workspace visibility rules.
-- **Approver assignment:** a member assigned to a workflow stage may review only requests currently assigned to that stage. This is an assignment/capability, not a mutually exclusive account role.
+**Approved permission and visibility model:** separate workspace roles from approval authority. Request visibility is private by default; membership in a workspace does not grant blanket access to every request.
+- **Owner:** full workspace control, billing authority, member management and visibility of all workspace requests; ownership cannot be transferred by an admin.
+- **Workspace Admin:** available on Professional and Business; manage members, settings, templates and workflows, but does not automatically receive access to request contents, transfer ownership, control billing ownership or approve requests. Request access must be separately authorised through an explicit assignment or share.
+- **Member:** create and track their own requests, manage their own drafts, and view requests explicitly shared with them. They cannot browse other members' private requests.
+- **Assigned approver:** a member assigned to the active workflow stage may view the request and the information necessary to decide it while that assignment is active. Approval authority comes from the stage assignment, not the workspace role.
+- **Other members:** no request-content access unless explicitly shared or assigned.
 
-The exact visibility policy for ordinary members (own requests versus all workspace requests) must be confirmed before implementation. Enforce all permissions server-side and in RLS; never rely on hidden UI controls. No user may approve outside their assigned stage.
+A user may be both a requester and an approver on different requests. Admin status alone never grants approval authority. Enforce every visibility and action rule server-side and in RLS; never rely on hidden UI controls. No user may approve outside their assigned stage.
 
 ## 7. Notifications
 
