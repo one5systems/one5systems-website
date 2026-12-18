@@ -202,12 +202,18 @@ Implementation requirements:
 ## 7. RLS and authorization outline
 
 - Enable RLS on every table containing workspace or user data; default-deny access.
-- A signed-in user may read workspace data only through active membership; owner/admin privileges are checked separately for management actions.
+- Active workspace membership is necessary but not sufficient for reading request contents. Workspace role, request ownership, explicit sharing, and active workflow-stage assignment determine request visibility.
+- Owner may read all requests in the owned workspace. A member may read requests they created and requests explicitly shared with them. An assigned approver may read only requests assigned to their active approval stage, with the request fields and evidence needed for that decision. Other members receive no request-content access by default.
+- Workspace Admin may manage members, settings, templates and workflows, but admin role alone does not grant request-content access or approval authority. Any additional request access must be separately authorised and auditable.
+- Approval authority is derived from the active stage assignment, not from the workspace role. A member may be both a requester and an approver on different requests.
+- Child-row access (decisions, comments, tasks, attachments and activity details) must follow the parent request's visibility rules; do not leak private request titles, amounts, filenames, comments or event metadata through list views, counts, search, exports, notifications or reports.
+- Aggregate dashboards/reports must include only records the current user is authorised to see, unless a separately approved workspace-level aggregate explicitly avoids exposing individual request details.
+- A signed-in user may read workspace configuration only through active membership and the relevant permission; owner/admin privileges are checked separately for management actions.
 - Child-row access must be tied to a workspace where the authenticated user has active membership and, where relevant, verified against the parent row's workspace.
 - Do not trust a client-supplied `workspace_id`, `created_by`, `decision_by`, or audit actor. Derive the user from `auth.uid()` in policies/trusted database functions.
 - Restrict status transitions and decision insertion to controlled operations; avoid broad direct UPDATE grants on decision/audit tables.
 - Never expose service-role keys in the browser. Service-role access bypasses RLS and belongs only in trusted server-side execution.
-- Test policies using owner, admin, member, assigned approver and a user from a different workspace; verify role permissions, stage assignment, cross-workspace access, invitation abuse, seat-limit race conditions and attachment access.
+- Test policies using owner, admin, member, assigned approver, explicitly shared user and a user from a different workspace. Verify positive and negative access for request rows and every related child table, plus stage assignment, cross-workspace access, invitation abuse, seat-limit race conditions and attachment access.
 - Policy definitions should be reviewed for recursive policy dependencies and efficient indexed lookups before migration.
 
 ## 8. Request lifecycle
