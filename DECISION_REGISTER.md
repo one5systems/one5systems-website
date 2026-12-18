@@ -82,7 +82,9 @@ Trade-off: More separate resources to maintain. Keep shared standards and templa
 
 **Approved permission and visibility design:** Requests are private by default. The Owner can view all workspace requests. A Member can view their own requests and requests explicitly shared with them. An assigned approver can view requests assigned to their active workflow stage and the information needed to decide. Other members cannot browse private requests. Workspace Admin, available on Professional and Business, can manage members, settings, templates and workflows, but admin status alone grants neither request-content access nor approval authority. Additional request access must be explicitly authorised. Approval authority is assigned per workflow stage, independently of workspace role; a person may submit requests and approve different requests assigned to them.
 
-**Decision:** Owner-only MVP is rejected. Multi-user is a first-release requirement. Private-by-default request visibility is approved.
+**Approved invitation and membership lifecycle:** Owner invites Members and may grant Admin only on Professional/Business. Workspace Admin may invite and remove Members only; only Owner may grant/revoke Admin. Invitations are email-bound, single-use, token-hash-only and expire after 7 days. Invitees must authenticate, verify the exact invited email and explicitly accept. Pending invitations do not reserve seats; acceptance checks seat capacity transactionally. Resending rotates the token; revocation invalidates it. Member removal immediately ends access but preserves authored requests and audit history, removes active approval assignments and requires reassignment. Owner cannot be removed or transferred in MVP. Email delivery provider remains open and must be separately approved.
+
+**Decision:** Owner-only MVP is rejected. Multi-user is a first-release requirement. Private-by-default request visibility and the invitation/membership lifecycle above are approved.
 
 ## TDR-05 — Authentication
 
