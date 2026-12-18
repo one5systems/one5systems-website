@@ -80,7 +80,7 @@ The following is a design outline, not production SQL. Exact migration SQL must 
 - `approval_required boolean not null default true`
 - `created_at timestamptz not null default now()`
 - `updated_at timestamptz not null default now()`
-- MVP uses a single owner review/decision step. Multi-step, conditional, delegated, or parallel approvals are out of scope until separately designed.
+- MVP supports sequential approval stages assigned to active workspace members. Starter permits 1 stage, Professional 3, and Business 5. Conditional, parallel, delegated, and automated escalation routing remain out of scope until separately designed.
 
 ### requests
 - `id uuid primary key`
