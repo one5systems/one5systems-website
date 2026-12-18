@@ -142,7 +142,13 @@ Attachments and email delivery should be separate additions if approved. Use add
 9. Run internal acceptance tests using non-customer test data.
 10. Review launch/legal/commercial requirements before any public customer onboarding.
 
-## 7. Approval boundary
+## 7. Approved commercial planning baseline
+
+Workflow & Approvals planned price book: Starter $12/month or $120 annual prepaid; Professional $29/month or $290 annual prepaid; Business $59/month or $590 annual prepaid. Annual prepay is 10 monthly payments for 12 months of access (16.67% savings). Capacity limits: Starter 3 active members (owner included), 5 active workflows, 100 successfully submitted requests per billing cycle, 1 sequential stage; Professional 10 members, 20 workflows, 1,000 requests, 3 stages; Business 25 members, 50 workflows, 5,000 requests, 5 stages. One workspace per subscription. These are planned packages; checkout is not open and prices are not currently purchasable.
+
+Trial planning baseline: 14-day Professional-level trial, no payment card required, no automatic paid conversion; the customer must actively subscribe. Repeat-trial eligibility, trial activation and subscription-state handling remain open. Other four products' prices and limits are not approved.
+
+## 8. Approval boundary
 
 The multi-user product direction is approved for the first development release. Before infrastructure creation and implementation, the owner must separately authorize whether to:
 - create the dedicated Workflow & Approvals GitHub repository;
