@@ -17,8 +17,9 @@ The owner can create, submit, review, approve, reject, return, resubmit, track, 
 Initial commercial release:
 - One private workspace owned by a verified account, with owner-invited members.
 - Multi-user collaboration is required from the first development release, not deferred until paid launch. Starter includes 3 active members, Professional 10, and Business 25.
-- Recommended model: Owner and Member are workspace roles; Workspace Admin is an additional role available on Professional and Business; approval authority is granted by assignment to a workflow stage rather than as a mutually exclusive account role. A person may submit requests and approve requests assigned to them. Admin does not automatically grant approval authority.
-- Confirm member record visibility (own requests versus all workspace records) before implementation.
+- Approved private-by-default request visibility: Owner can view all workspace requests; a Member can view their own requests and explicitly shared requests; an assigned approver can view requests assigned to their active approval stage and the information needed to decide; other members cannot browse private requests.
+- Workspace Admin (Professional and Business) can manage members, settings, templates and workflows, but admin status alone grants neither request-content access nor approval authority. Request access is separately authorised; approval authority is granted by assignment to a workflow stage.
+- A person may submit requests and approve different requests assigned to them. Workspace role and approval assignment are separate permissions.
 - No open public workspace directory, cross-customer access, or unrestricted self-service invitations. Owner/admin controls invitations and seat removal.
 - Enforce the active-member entitlement server-side. A workspace cannot activate more members than its plan allows.
 - Preserve workspace-scoped records, actor identity and append-only decision history.
