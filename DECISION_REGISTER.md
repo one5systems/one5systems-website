@@ -11,7 +11,7 @@
 | TDR-01 | Product application stack | Next.js + TypeScript, hosted on Vercel; validate current versions and requirements before scaffold | Proposed |
 | TDR-02 | Database/backend | Supabase PostgreSQL, Auth, RLS; server functions for privileged operations | Proposed |
 | TDR-03 | Product isolation | Separate repo, Vercel project, Supabase project and product data for each SaaS | Proposed |
-| TDR-04 | First release user model | Multi-user from first development release; one private workspace per subscription; owner-managed invitations | Approved (scope); role details partly open |
+| TDR-04 | First release user model and request visibility | Multi-user from first development release; one private workspace per subscription; owner-managed invitations; private-by-default request access | Approved |
 | TDR-05 | Authentication | Supabase email/password with verified email and password reset; no social login initially | Proposed |
 | TDR-06 | MFA | Encourage or require MFA before commercial launch if supported and tested; decide exact policy | Open |
 | TDR-07 | Authorization | Deny-by-default RLS plus server-side permission checks and negative tests | Proposed |
@@ -80,9 +80,9 @@ Trade-off: More separate resources to maintain. Keep shared standards and templa
 
 **Approved scope:** Multi-user collaboration is included from the first development release. Each subscription has one private workspace, with owner-managed invitations and server-enforced member limits. No public workspace directory or unrestricted self-service joining.
 
-**Recommended permission design (details to confirm before implementation):** Owner and Member are workspace roles; Workspace Admin is available on Professional and Business. Approval authority is assigned per workflow stage, not treated as a mutually exclusive account role, so a member can both submit and approve requests. Admin status alone does not grant approval authority. Member visibility (own requests versus all workspace records) remains open.
+**Approved permission and visibility design:** Requests are private by default. The Owner can view all workspace requests. A Member can view their own requests and requests explicitly shared with them. An assigned approver can view requests assigned to their active workflow stage and the information needed to decide. Other members cannot browse private requests. Workspace Admin, available on Professional and Business, can manage members, settings, templates and workflows, but admin status alone grants neither request-content access nor approval authority. Additional request access must be explicitly authorised. Approval authority is assigned per workflow stage, independently of workspace role; a person may submit requests and approve different requests assigned to them.
 
-**Decision:** Owner-only MVP is rejected. Multi-user is a first-release requirement.
+**Decision:** Owner-only MVP is rejected. Multi-user is a first-release requirement. Private-by-default request visibility is approved.
 
 ## TDR-05 — Authentication
 
