@@ -18,7 +18,8 @@ A lightweight static website built with semantic HTML and CSS. No database, appl
 
 - `index.html` — corporate landing page
 - `products.html` and `products/` — product catalogue and individual product pages
-- `pricing.html` — subscription framework and pricing information
+- `pricing.html` — subscription framework and pricing overview
+- `pricing/` — 15 individual Starter, Professional and Business plan-detail pages across the five products
 - `solutions.html`, `about.html`, `resources.html`, `contact.html`, `faq.html`
 - `customer-support.html`, `subscription-billing.html`, and `cookie-policy.html` — pre-launch customer and policy information
 - `privacy.html` and `terms.html` — pre-launch legal information requiring final review before commercial launch
@@ -42,7 +43,8 @@ Each product is intended to be an independent offering, developed sequentially.
 
 ## Commercial status
 
-- Approved public list prices and annual totals are published on `pricing.html`.
+- Approved public list prices and annual totals are published on `pricing.html`; every plan card links to its individual detail page.
+- Workflow & Approvals detail pages disclose the defined package entitlements. The other four product plan pages distinguish proposed product scope from tier-specific allowances that remain unconfirmed.
 - Workflow & Approvals has a defined package entitlement model in `PRICING_AND_PACKAGES.md`.
 - Detailed feature inclusions and capacity allowances for the other four products remain to be confirmed and will be published before subscriptions open.
 - The website is informational only: customer accounts, checkout and paid subscriptions are not open.
