@@ -18,4 +18,19 @@
   <url><loc>https://one5systems-website.vercel.app/subscription-billing.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://one5systems-website.vercel.app/customer-support.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://one5systems-website.vercel.app/cookie-policy.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/workflow-approvals-starter.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/workflow-approvals-professional.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/workflow-approvals-business.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/helpdesk-support-starter.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/helpdesk-support-professional.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/helpdesk-support-business.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/field-service-starter.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/field-service-professional.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/field-service-business.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/inventory-orders-starter.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/inventory-orders-professional.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/inventory-orders-business.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/booking-appointments-starter.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/booking-appointments-professional.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://one5systems-website.vercel.app/pricing/booking-appointments-business.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
