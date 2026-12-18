@@ -1,6 +1,6 @@
 # Workflow & Approvals — Database Design and Migration Plan
 
-**Status:** Revised design aligned with the ONE5 launch price book; planning only, not implemented.  
+**Status:** Owner-approved multi-user first-release database planning baseline; implementation not started.  
 **Product:** ONE5 Systems Workflow & Approvals  
 **Release target:** Multi-user, single-workspace commercial release  
 **Purpose:** Define a conservative PostgreSQL/Supabase data model, constraints, access policies, migration order, and verification plan before any project or application is created.
@@ -22,7 +22,7 @@
 | Table | Purpose | MVP |
 |---|---|---|
 | `workspaces` | One private workspace owned by the authenticated user | Yes |
-| `workspace_members` | Future-ready membership structure; owner row only if approved | Optional |
+| `workspace_members` | Owner, invited/active members, workspace role and membership lifecycle | Required |
 | `request_types` | Supported request categories and activation | Yes |
 | `request_templates` | Reusable starting values for forms | Yes |
 | `workflows` | Simple approval configuration | Yes, minimal |
@@ -47,7 +47,7 @@ The following is a design outline, not production SQL. Exact migration SQL must 
 - `updated_at timestamptz not null default now()`
 - Unique owner constraint if MVP guarantees one workspace per owner.
 
-### workspace_members\n- `id uuid primary key`\n- `workspace_id uuid not null references workspaces(id) on delete restrict`\n- `user_id uuid references auth.users(id) on delete restrict` — null until invitation accepted\n- `email text not null` — normalized for invitation matching; minimise exposure in member listings\n- `role text not null` — owner, admin, requester, approver, member\n- `status text not null` — invited, active, revoked\n- `invitation_token_hash text` — store only a cryptographic hash; never store raw invitation tokens\n- `invitation_expires_at timestamptz`\n- `joined_at timestamptz`\n- `created_at timestamptz not null default now()`\n- Unique active membership per `(workspace_id, user_id)` and safe invitation uniqueness. Enforce plan seat limits transactionally when invitations are accepted. The owner membership is created during workspace bootstrap and cannot be removed while it owns the workspace.\n\n### request_types
+### workspace_members\n- `id uuid primary key`\n- `workspace_id uuid not null references workspaces(id) on delete restrict`\n- `user_id uuid references auth.users(id) on delete restrict` — null until invitation accepted\n- `email text not null` — normalized for invitation matching; minimise exposure in member listings\n- `role text not null` — owner, admin, member. Approval authority is derived from active workflow-stage assignments, not a mutually exclusive membership role.\n- `status text not null` — invited, active, revoked\n- `invitation_token_hash text` — store only a cryptographic hash; never store raw invitation tokens\n- `invitation_expires_at timestamptz`\n- `joined_at timestamptz`\n- `created_at timestamptz not null default now()`\n- Unique active membership per `(workspace_id, user_id)` and safe invitation uniqueness. Enforce plan seat limits transactionally when invitations are accepted. The owner membership is created during workspace bootstrap and cannot be removed while it owns the workspace.\n\n### request_types
 - `id uuid primary key`
 - `workspace_id uuid not null references workspaces(id) on delete restrict`
 - `code text not null` — controlled values: purchase, expense, leave, document, general
@@ -207,7 +207,7 @@ Implementation requirements:
 - Do not trust a client-supplied `workspace_id`, `created_by`, `decision_by`, or audit actor. Derive the user from `auth.uid()` in policies/trusted database functions.
 - Restrict status transitions and decision insertion to controlled operations; avoid broad direct UPDATE grants on decision/audit tables.
 - Never expose service-role keys in the browser. Service-role access bypasses RLS and belongs only in trusted server-side execution.
-- Test policies using owner, requester, approver and a user from a different workspace; verify each role's allowed/denied operations, cross-workspace access, invitation abuse, seat-limit race conditions and attachment access.
+- Test policies using owner, admin, member, assigned approver and a user from a different workspace; verify role permissions, stage assignment, cross-workspace access, invitation abuse, seat-limit race conditions and attachment access.
 - Policy definitions should be reviewed for recursive policy dependencies and efficient indexed lookups before migration.
 
 ## 8. Request lifecycle
@@ -240,7 +240,7 @@ All transitions must be validated by trusted logic. Record each material transit
 
 - Fresh migration completes without errors and is repeatable through migration tooling.
 - Required columns, checks, foreign keys, unique constraints, and indexes exist.
-- Owner, requester and approver can perform only their permitted workspace actions; an external user cannot read or mutate any workspace data.\n- Invitation tokens are single-use, expire, cannot be replayed and cannot assign a more privileged role than authorised.\n- Concurrent invitations cannot exceed the plan's active-seat allowance.\n- Monthly request counts and approval-stage entitlements are enforced server-side from the subscription record.
+- Owner, admin, member and assigned approver can perform only their permitted actions; an external user cannot read or mutate workspace data.\n- Invitation tokens are single-use, expire, cannot be replayed and cannot assign a more privileged role than authorised.\n- Concurrent invitations cannot exceed the plan's active-seat allowance.\n- Monthly request counts and approval-stage entitlements are enforced server-side from the subscription record.
 - Attempts to spoof owner, creator, decision actor, or workspace ID are rejected.
 - Invalid status/priority/decision values are rejected by the database.
 - Cross-workspace parent/child references are rejected.
