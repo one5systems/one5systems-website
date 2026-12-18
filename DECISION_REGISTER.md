@@ -221,3 +221,17 @@ Before app implementation:
 - Do not claim an RPO/RTO, guaranteed backups or a data residency commitment until the chosen plan and deployment are verified.
 
 These choices reduce exposure while keeping the MVP scope manageable. Attachment quotas, retention schedule, backup policy and commercial MFA enforcement remain open pending technical verification and owner approval.
+
+## TDR-22 — Request lifecycle and reporting defaults
+
+**Recommended MVP defaults:**
+- Request reference: workspace-scoped sequence formatted as `REQ-YYYY-000001` (year based on workspace timezone); allocate atomically in the database so concurrent submissions cannot duplicate numbers.
+- Drafts: requester may edit and permanently delete their own drafts; deletion is recorded as a minimal event where appropriate. Submitted requests cannot be hard-deleted through normal UI.
+- Returned requests: keep status Returned while requester edits in a controlled correction mode; resubmission creates a new submission/version event and returns the request to the active approval queue without erasing earlier decisions or comments.
+- Archive: requester and authorised workspace owner may archive terminal requests; archive hides from default active lists but preserves records and audit trail. Archive does not delete data.
+- Tasks: support both request-linked and standalone workspace tasks in v1; assignment and visibility must be limited to the assignee, creator, owner, or explicitly authorised workspace task managers. Do not expose linked private request details to task viewers who lack request access.
+- Reports: Owner can view workspace-wide operational metrics. Members see only their own request/task metrics. Workspace Admin may see non-identifying aggregate workspace metrics and administration/usage information, but no private request titles, amounts, identities or drill-down unless separately authorised as requester/approver. Avoid small-group aggregates that trivially identify a private request; refine aggregation thresholds during UX/security review.
+- Workflow forms: use typed fields for the five initial request types and controlled general-request fields. No arbitrary scripts, formulas, external API hooks or complex branching in v1.
+- Decision comments: require a reason for Reject and Return; Approve may include an optional comment. Preserve decision actor, stage, timestamp and prior status in immutable decision history.
+- Cancellation: requester may cancel own request before a final decision; after approval/rejection, no cancellation. Owner may administratively cancel an in-flight request with a reason and auditable event.
+- Notifications: in-app notifications for assignments, submissions, returns and final decisions are MVP; email delivery remains dependent on provider selection and verified sender/domain setup. No email provider or paid service is selected yet.
