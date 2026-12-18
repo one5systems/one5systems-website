@@ -65,7 +65,7 @@ Proposed MVP statuses:
 Rules:
 - Draft may be edited or cancelled by its creator.
 - Submitted requests enter review through a validated transition.
-- A request may be returned for correction, approved, or rejected by an authorized owner.
+- A request may be returned for correction, approved, or rejected only by the member assigned to the active approval stage; preserve the configured sequential approval order.
 - Returned requests may be corrected and resubmitted; preserve previous submission and decision history.
 - Approved requests may be marked completed.
 - Rejected, cancelled, and completed requests are terminal in MVP unless an explicit audited reopening feature is later approved.
