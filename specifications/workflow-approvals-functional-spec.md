@@ -207,3 +207,16 @@ Submitted request records, decisions and security-relevant activity history shou
 Workspace owner export should provide structured business records and an attachment manifest, with export permissions and event logging. Workspace/account deletion must require confirmation, offer export, revoke access/invitations, and follow a documented deletion and retention schedule. Exact retention periods and legal obligations remain launch decisions. Do not promise instant deletion from provider backups unless verified.
 
 Free-tier backup and recovery capabilities must be verified before accepting customer business data. A documented export and restore test is required; no RPO/RTO or backup guarantee should be advertised without provider verification.
+
+## 15. Recommended request lifecycle and reporting defaults
+
+- Workspace-scoped reference format: `REQ-YYYY-000001`, year based on workspace timezone, allocated atomically to avoid duplicate numbers under concurrent submissions.
+- Requester may edit/delete own drafts. Submitted requests are not hard-deleted in normal product flows.
+- Returned requests remain in Returned status during correction; resubmission records a new submission/version event and returns them to the active approval queue while preserving earlier decisions and comments.
+- Requester and authorised owner may archive terminal requests. Archive hides records from default active views but retains data and history.
+- Tasks may be standalone or linked to a request. Task access never grants access to private linked request contents.
+- Owner reports show workspace-wide operational metrics. Members see their own metrics. Admins may see non-identifying aggregate metrics and workspace usage, not private request titles, amounts, identities or drill-down unless they are requester or assigned approver. Avoid aggregate views that reveal individual private records.
+- Initial forms use typed fields for the five request types and controlled general-request fields. No arbitrary scripts, formulas, external API hooks or complex conditional logic in v1.
+- Reject and Return require a reason; Approve allows an optional comment. Store actor, stage, timestamp and decision in protected history.
+- Requester may cancel an in-flight request before a final decision. Owner may administratively cancel an in-flight request with a reason and audited event. Final approved/rejected requests cannot be cancelled.
+- In-app notifications for assignments, submissions, returns and final decisions are MVP. Email notifications depend on selecting a provider and verifying sender/domain setup; no provider or paid service is selected yet.
