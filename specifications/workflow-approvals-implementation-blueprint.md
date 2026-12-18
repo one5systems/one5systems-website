@@ -17,8 +17,8 @@ The owner can create, submit, review, approve, reject, return, resubmit, track, 
 Initial commercial release:
 - One private workspace owned by a verified account, with owner-invited members.
 - Multi-user collaboration is required from the first development release, not deferred until paid launch. Starter includes 3 active members, Professional 10, and Business 25.
-- Approved private-by-default request visibility: Owner can view all workspace requests; a Member can view their own requests and explicitly shared requests; an assigned approver can view requests assigned to their active approval stage and the information needed to decide; other members cannot browse private requests.
-- Workspace Admin (Professional and Business) can manage members, settings, templates and workflows, but admin status alone grants neither request-content access nor approval authority. Request access is separately authorised; approval authority is granted by assignment to a workflow stage.
+- Approved private-by-default request visibility: Owner can view all workspace requests; a Member can view their own requests; an assigned approver can view requests assigned to their active approval stage and the information needed to decide. Explicit ad-hoc request sharing is excluded from v1; other members cannot browse private requests.
+- Workspace Admin (Professional and Business) can manage members, settings, templates and workflows, but admin status alone grants neither request-content access nor approval authority. Admins see request contents only if they are the requester or active assigned approver; approval authority is granted by assignment to a workflow stage.
 - A person may submit requests and approve different requests assigned to them. Workspace role and approval assignment are separate permissions.
 - No open public workspace directory, cross-customer access, or unrestricted self-service invitations. Owner controls all invitations and Admin-role changes; Workspace Admin may invite/remove Members only, subject to the approved invitation lifecycle.
 - Enforce the active-member entitlement server-side. A workspace cannot activate more members than its plan allows.
@@ -43,7 +43,10 @@ Show a prominent New Request action. Do not display nonfunctional controls or fa
 ## 3. Screen-by-screen build plan
 
 ### Authentication
-Sign-in, verification state where configured, password reset, secure recovery, clear errors, protected routes and API endpoints. Do not reveal whether arbitrary email addresses are registered.
+Sign-in, verified-email state, password reset, secure recovery, clear errors, protected routes and API endpoints. Do not reveal whether arbitrary email addresses are registered.
+
+### Invitations and membership
+Inviter chooses an email and permitted role; normalized email and inviter authority are checked before creating a pending invite. Send a neutral one-time link; invitee authenticates or creates an account, verifies the exact invited email, reviews workspace and role, then explicitly accepts. Acceptance atomically revalidates token, email, workspace/inviter status and plan seat capacity, activates membership and consumes the token. Show pending/accepted/expired/revoked states; support resend with token rotation and revoke. Handle wrong account, expired/revoked link, duplicate acceptance and full workspace safely without exposing workspace details to outsiders. See the approved 7-day invitation lifecycle in the functional specification.
 
 ### Workspace and Settings
 Workspace name, timezone, locale/date format, notification preferences, profile/security links, member list, invitations, role assignment and seat usage. Show the current plan, member/workflow/request usage, cycle reset date and upgrade path only after billing/entitlement services exist.
