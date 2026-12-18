@@ -304,3 +304,14 @@ All transitions must be validated by trusted logic. Record each material transit
 ## 13. Readiness gate
 
 This document is a proposal. No production database migration or application code has been created by this plan. The paid package requires multi-user membership, invitations, roles and subscription entitlements; implement and security-test these before accepting paying customers.
+## 14. Authentication, attachment and lifecycle safeguards
+
+- Use Supabase Auth for password handling; application tables must never store plaintext passwords or password hashes managed by Auth.
+- Require verified email before workspace membership activation and sensitive workspace access. Password reset uses provider-managed secure flows; never disclose account existence in error responses.
+- MFA is optional for initial development; evaluate mandatory commercial-launch policy after supported flows, recovery and support burden are tested.
+- Attachments use a private Storage bucket and request-linked metadata. Recommended v1 allowlist: PDF, JPG/JPEG, PNG, DOCX, XLSX; maximum 10 MB per file. Validate limits server-side and check actual file type where feasible. File-count and total workspace quotas remain to be defined.
+- Every file read/download must recheck active workspace membership and parent-request visibility; no public bucket, public URL or cross-workspace object access. Use short-lived authorised download URLs only after the access check.
+- Preserve submitted requests, decisions and security-relevant activity events while the workspace exists. Ordinary client roles cannot update/delete decision or audit history. Retention and account/workspace deletion must be handled by a reviewed trusted process.
+- Provide owner-authorised export of records and attachment manifest; log export activity and protect generated files.
+- Before deletion, confirm owner intent, offer export, revoke invitations/sessions and follow an approved retention/grace period. Exact legal retention and backup-erasure behavior must be verified before launch.
+- Test export and restoration on a disposable environment. Do not infer backup guarantees or recovery objectives from a free-tier label; verify current provider plan capabilities.
