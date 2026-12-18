@@ -51,9 +51,6 @@ Inviter chooses an email and permitted role; normalized email and inviter author
 ### Workspace and Settings
 Workspace name, timezone, locale/date format, notification preferences, profile/security links, member list, invitations, role assignment and seat usage. Show the current plan, member/workflow/request usage, cycle reset date and upgrade path only after billing/entitlement services exist.
 
-### Invitations and membership
-Inviter chooses an email and permitted role; normalize the address and validate inviter authority before creating a pending invitation. Send a neutral one-time link. Invitee authenticates or creates an account, verifies the exact invited email, reviews workspace and role, then explicitly accepts. Acceptance atomically revalidates token, email, workspace/inviter status and plan seat capacity, activates membership and consumes the token. Show pending/accepted/expired/revoked states; support resend with token rotation and revoke. Handle wrong account, expired/revoked link, duplicate acceptance and full workspace safely without exposing workspace details to outsiders. See the approved 7-day invitation lifecycle in the functional specification.
-
 ### Dashboard
 Show real counts for requests needing review, pending action, drafts, recent updates, and overdue tasks if due dates are enabled. Include quick-create action and meaningful loading/empty/error states.
 
