@@ -1,11 +1,11 @@
 # Workflow & Approvals — Implementation Blueprint
 
-**Status:** Revised implementation baseline aligned with the ONE5 launch price book; planning only, not implemented.  
+**Status:** Owner-approved multi-user first-release planning baseline; implementation not started.  
 **Purpose:** Convert the product functional specification and shared architecture into a practical first-release build plan.
 
 ## 1. First-release scope
 
-Build a private owner-operated business request and approval application supporting:
+Build a private multi-user business request and approval application supporting:
 - Purchase requests
 - Expense approvals
 - Leave requests
@@ -16,8 +16,9 @@ The owner can create, submit, review, approve, reject, return, resubmit, track, 
 
 Initial commercial release:
 - One private workspace owned by a verified account, with owner-invited members.
-- Multi-user collaboration is required from the first paid release because Starter includes 3 members, Professional 10, and Business 25.
-- Roles: Owner, Workspace Admin (Professional+), Requester/Member, and Approver. Business may support configurable permission groups only after a separate least-privilege design and test plan.
+- Multi-user collaboration is required from the first development release, not deferred until paid launch. Starter includes 3 active members, Professional 10, and Business 25.
+- Recommended model: Owner and Member are workspace roles; Workspace Admin is an additional role available on Professional and Business; approval authority is granted by assignment to a workflow stage rather than as a mutually exclusive account role. A person may submit requests and approve requests assigned to them. Admin does not automatically grant approval authority.
+- Confirm member record visibility (own requests versus all workspace records) before implementation.
 - No open public workspace directory, cross-customer access, or unrestricted self-service invitations. Owner/admin controls invitations and seat removal.
 - Enforce the active-member entitlement server-side. A workspace cannot activate more members than its plan allows.
 - Preserve workspace-scoped records, actor identity and append-only decision history.
@@ -140,14 +141,14 @@ Expected transitions:
 
 Enforce transitions on the server. Update request status, decision record, and activity event consistently. Reject stale or repeated decisions safely. Preserve prior decision and workflow/template versions.
 
-## 6. Commercial launch role and permission baseline
+## 6. First-release role and permission baseline
 
-| Action | Owner | Workspace Admin | Requester/Member | Approver |
+| Action | Owner | Workspace Admin | Member | Assigned approver |
 |---|---|---|---|---|
 | View workspace records | Allowed | Allowed | Own/authorised | Assigned/actionable |
 | Create and submit requests | Allowed | Allowed | Allowed | If also member |
 | Edit drafts | Allowed | Allowed | Own drafts | Own drafts only |
-| Approve/reject/return | Allowed | Only if assigned/authorised | Denied unless assigned | Assigned stage only |
+| Approve/reject/return | Allowed | Only if assigned to stage | Only if assigned to stage | Assigned stage only |
 | Configure workflows/templates | Allowed | Professional+ | Denied | Denied |
 | Manage tasks | Allowed | Allowed | Own/assigned | Assigned |
 | View activity/reports | Full | Workspace scope | Own/authorised | Assigned/authorised |
@@ -211,7 +212,7 @@ Release gates: acceptance criteria pass, RLS/security tests pass, no unresolved 
 
 **Phase 0 — Approval and setup:** confirm stack, multi-user workspace scope, role matrix, auth/invitations, region, backups, email, uploads, billing provider and retention. Create repo and infrastructure only after approval.
 
-**Phase 1 — Secure foundation:** app shell, responsive navigation, authentication/recovery, workspace creation, invitations, membership roles, migrations, RLS, security tests, settings and subscription-entitlement foundation.
+**Phase 1 — Secure foundation:** app shell, responsive navigation, authentication/recovery, workspace creation, owner/admin invitations, member acceptance/revocation, role and stage-assignment permissions, transactional seat enforcement, migrations, RLS and security tests.
 
 **Phase 2 — Request engine:** types/forms, validation, draft save/edit, reference generation, submit/status lifecycle, list/detail, activity events.
 
