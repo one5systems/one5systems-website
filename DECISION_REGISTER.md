@@ -11,7 +11,7 @@
 | TDR-01 | Product application stack | Next.js + TypeScript, hosted on Vercel; validate current versions and requirements before scaffold | Proposed |
 | TDR-02 | Database/backend | Supabase PostgreSQL, Auth, RLS; server functions for privileged operations | Proposed |
 | TDR-03 | Product isolation | Separate repo, Vercel project, Supabase project and product data for each SaaS | Proposed |
-| TDR-04 | First release user model | Single owner account, one private workspace; keep schema extensible for members | Proposed |
+| TDR-04 | First release user model | Multi-user from first development release; one private workspace per subscription; owner-managed invitations | Approved (scope); role details partly open |
 | TDR-05 | Authentication | Supabase email/password with verified email and password reset; no social login initially | Proposed |
 | TDR-06 | MFA | Encourage or require MFA before commercial launch if supported and tested; decide exact policy | Open |
 | TDR-07 | Authorization | Deny-by-default RLS plus server-side permission checks and negative tests | Proposed |
@@ -78,11 +78,11 @@ Trade-off: More separate resources to maintain. Keep shared standards and templa
 
 ## TDR-04 — First release workspace and roles
 
-**Recommendation:** Workflow & Approvals starts with one owner account and one private workspace. Keep records workspace-scoped so multi-user collaboration can be added later.
+**Approved scope:** Multi-user collaboration is included from the first development release. Each subscription has one private workspace, with owner-managed invitations and server-enforced member limits. No public workspace directory or unrestricted self-service joining.
 
-Do not build invitations, team roles, enterprise admin, or complex access matrices in the first release unless explicitly added to scope.
+**Recommended permission design (details to confirm before implementation):** Owner and Member are workspace roles; Workspace Admin is available on Professional and Business. Approval authority is assigned per workflow stage, not treated as a mutually exclusive account role, so a member can both submit and approve requests. Admin status alone does not grant approval authority. Member visibility (own requests versus all workspace records) remains open.
 
-**Approval needed:** Confirm owner-only first release and whether a future multi-user extension is a priority or merely a possibility.
+**Decision:** Owner-only MVP is rejected. Multi-user is a first-release requirement.
 
 ## TDR-05 — Authentication
 
@@ -199,7 +199,7 @@ This register is an engineering planning document and not legal advice or a comp
 
 Before app implementation:
 1. Review and approve the shared architecture.
-2. Confirm the first-release owner-only scope.
+2. Confirm the detailed multi-user role permissions and member record-visibility policy.
 3. Resolve authentication, region, email, attachment, audit, backup, and data-retention choices.
 4. Confirm website live deployment and public content.
 5. Then create the first product's dedicated resources and scaffold.
