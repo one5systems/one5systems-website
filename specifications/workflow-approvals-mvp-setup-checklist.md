@@ -150,3 +150,18 @@ The multi-user product direction is approved for the first development release. 
 - begin application code and database migrations.
 
 No accounts, projects, services, production data, or app code are created merely by approving this document.
+
+## 7. Authentication and data-handling planning recommendations
+
+- [x] Set recommended Supabase email/password authentication with verified email and secure password reset
+- [x] Recommend optional MFA in initial development and review mandatory MFA before commercial launch
+- [x] Recommend private v1 attachments, allowlist PDF/JPG/JPEG/PNG/DOCX/XLSX and 10 MB per file
+- [ ] Define per-request file count and workspace storage quotas
+- [x] Define append-oriented decision and activity history; prevent ordinary client edits/deletes
+- [x] Recommend owner-authorised structured export and attachment manifest
+- [ ] Approve exact workspace/account deletion, grace period and retention schedule
+- [ ] Verify Supabase backup capabilities and complete a tested export/restore exercise
+- [ ] Verify provider-supported MFA, auth settings, private Storage policies and download URL behavior
+- [ ] Review sensitive-data minimisation, privacy notice, data processing terms and legal retention before commercial launch
+
+These checklist recommendations do not authorise creating infrastructure or accepting customer data. Provider-specific capabilities and legal retention obligations must be verified before launch.
