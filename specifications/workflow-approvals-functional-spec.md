@@ -1,6 +1,6 @@
 # Workflow & Approvals — Functional Specification
 
-**Document status:** Proposed functional baseline  
+**Document status:** Owner-approved planning baseline (multi-user first release; detailed permission semantics remain subject to final UX/security review)  
 **Product position:** Product 01 — first in development  
 **Initial operating model:** One private workspace per subscription, with owner-managed members and role-based access  
 **Commercial status:** Planned launch packages are defined in `/pricing.html`; applications are not yet available for purchase.
@@ -26,7 +26,7 @@ Provide a focused request-to-decision workspace for routine internal business ap
 
 ### Purchase request
 - Request title (required)
-- Requested by (workspace identity in initial owner-only release)
+- Requested by: authenticated workspace member
 - Supplier/vendor (optional)
 - Item or service description (required)
 - Business justification (required)
@@ -92,16 +92,16 @@ Status transitions must be controlled by the workflow. A request must not become
 
 ## 6. Permissions model
 
-### Commercial launch roles
-The paid launch must support multiple authenticated members in one private workspace. The owner controls invitations, role assignment and seat removal. The owner counts toward the plan's member allowance.
-- **Owner:** full workspace control, billing authority, member management and all request actions.
-- **Workspace Admin:** manage members and workspace configuration on Professional and Business plans; cannot transfer ownership or alter billing ownership.
-- **Requester/Member:** create and track requests within workspace permissions.
-- **Approver:** review only requests assigned to them and act within the configured approval stage.
+### First-release multi-user model
+Multi-user collaboration is included from the first development release. Each subscription owns one private workspace. The owner invites members; there is no public workspace directory or unrestricted self-service joining. The owner counts toward the plan's active-member allowance.
 
-Role permissions must be enforced server-side. No public workspace directory or unrestricted self-service joining.
+**Recommended permission model:** separate workspace roles from approval authority so a member can submit requests and also approve requests assigned to them.
+- **Owner:** full workspace control, billing authority, member management and all workspace records; ownership cannot be transferred by an admin.
+- **Workspace Admin:** available on Professional and Business; manage members and workspace configuration, but cannot transfer ownership or control billing ownership. Admin status does not automatically grant approval authority.
+- **Member:** create and track requests, manage own drafts, and access records permitted by workspace visibility rules.
+- **Approver assignment:** a member assigned to a workflow stage may review only requests currently assigned to that stage. This is an assignment/capability, not a mutually exclusive account role.
 
-Permission checks must be enforced server-side, not only by hiding buttons in the interface. A user must not approve a request outside their assigned stage or authority.
+The exact visibility policy for ordinary members (own requests versus all workspace requests) must be confirmed before implementation. Enforce all permissions server-side and in RLS; never rely on hidden UI controls. No user may approve outside their assigned stage.
 
 ## 7. Notifications
 
@@ -134,7 +134,7 @@ Reports must define their time zone, date range and calculation method. Do not i
 - Store timestamps consistently and display them in the workspace time zone.
 - Keep an append-only or otherwise tamper-evident event history for material request actions.
 - Restrict attachment access to authorised users; validate file type and size.
-- Protect sessions, enforce owner-scoped data access and rate-limit sensitive actions.
+- Protect sessions, enforce active-membership and role-scoped data access, and rate-limit sensitive actions.
 - Define backup, restore, export and deletion/retention procedures before customer launch.
 - Prevent duplicate submissions from accidental repeated clicks.
 - Use transactional updates for approval stage changes so two simultaneous actions cannot create contradictory outcomes.
@@ -175,7 +175,7 @@ Rules:
 7. Final approval occurs only after every required stage is completed.
 8. Search and filters return consistent results and do not expose unauthorised records.
 9. Dashboard and reports reconcile with the underlying request records.
-10. Owner-scoped access is verified with negative tests, including attempts to access another workspace's records.
+10. Workspace membership, role permissions, approval assignments and cross-workspace denial are verified with positive and negative tests.
 11. Keyboard navigation, responsive layouts, readable validation errors and accessible labels are tested.
 12. Backup/restore and attachment access controls are tested before production release.
 
