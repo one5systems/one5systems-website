@@ -146,17 +146,35 @@ Enforce transitions on the server. Update request status, decision record, and a
 
 | Action | Owner | Workspace Admin | Member | Assigned approver |
 |---|---|---|---|---|
-| View workspace records | Allowed | Allowed | Own/authorised | Assigned/actionable |
-| Create and submit requests | Allowed | Allowed | Allowed | If also member |
-| Edit drafts | Allowed | Allowed | Own drafts | Own drafts only |
-| Approve/reject/return | Allowed | Only if assigned to stage | Only if assigned to stage | Assigned stage only |
+| View all workspace requests | Allowed | Denied by role alone | Denied | Denied |
+| View own/explicitly shared requests | Allowed | If requester/shared | Allowed | If requester/shared |
+| View request assigned to active stage | Allowed | Only if separately assigned | Only if assigned | Allowed |
+| Create and submit requests | Allowed | Allowed | Allowed | If also a member |
+| Edit own drafts | Allowed | Allowed | Allowed | If also requester |
+| Approve/reject/return | If assigned or owner-authorised by workflow | Only if assigned | Only if assigned | Assigned stage only |
 | Configure workflows/templates | Allowed | Professional+ | Denied | Denied |
-| Manage tasks | Allowed | Allowed | Own/assigned | Assigned |
-| View activity/reports | Full | Workspace scope | Own/authorised | Assigned/authorised |
-| Manage members/roles | Allowed | Professional+ with restrictions | Denied | Denied |
+| Manage tasks | All workspace tasks | Workspace tasks | Own/assigned | Assigned |
+| View activity/reports | All workspace data | No private request details by role alone | Own/authorised only | Assigned/authorised only |
+| Invite Members | Allowed | Professional+ | Denied | Denied |
+| Invite/promote/demote Admins | Allowed | Denied | Denied | Denied |
+| Remove Members | Allowed | Professional+ | Denied | Denied |
+| Remove Admins/change Owner | Owner only | Denied | Denied | Denied |
 | Change billing/transfer owner | Owner only | Denied | Denied | Denied |
 | Access another workspace | Denied | Denied | Denied | Denied |
 | Edit decision/activity history | Denied | Denied | Denied | Denied |
+
+Approval authority is separate from workspace role and must come from the active workflow-stage assignment. An Owner does not bypass configured approval stages merely by being Owner; if an Owner is to decide a stage, they must be assigned to it.
+
+**Invitation and membership flow**
+1. Owner invites by email as Member; only Owner can invite or promote an Admin, and only on Professional/Business. Workspace Admin can invite or remove Members only.
+2. Invitation is private, email-bound, single-use, expires after 7 days, and stores only a token hash. No public workspace discovery or open invite links.
+3. Invitee signs in or registers, verifies the exact invited email, and explicitly accepts.
+4. Pending invitations do not consume seats. Acceptance checks the current entitlement and available seat inside a transaction. If full, block acceptance without removing anyone; the invitation remains pending until expiry/revocation.
+5. Resend rotates the token and resets the 7-day expiry; revoke invalidates it immediately.
+6. Removal immediately revokes workspace access but preserves authored requests and audit history. Remove the person's active approval assignments and require reassignment before affected requests can progress. Rejoining requires a fresh invitation.
+7. Owner cannot be removed or transferred in MVP. Admin cannot remove Owner/Admin or change billing ownership.
+
+Email delivery provider remains unselected. Do not implement a provider or send real invitations until that decision is approved. The invite record, token validation and acceptance workflow must still be designed and tested in the first-release foundation.
 
 The owner counts toward the plan's active-member allowance. Starter supports 3 total active members, Professional 10 and Business 25. Workspace Admin functionality is available on Professional and Business; Starter remains owner-managed.
 
