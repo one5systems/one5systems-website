@@ -19,7 +19,7 @@
 | Request history | Submitted requests, decisions, and activity history are preserved; ordinary product actions do not erase audit history |
 | Tasks | Basic task/follow-up records assignable to authorised workspace members |
 | Templates | Basic request templates; deactivate rather than delete when historical references exist |
-| Attachments | Not required for the first database baseline; private file storage may be added only after file type, size, retention, and access rules are finalized |
+| Attachments | Recommended for v1 business use cases; private storage, allowlist and 10 MB/file cap planned, with quota, retention and provider/security verification required before implementation |
 | Notifications | In-app status/activity first; email notification provider and launch scope remain a later decision |
 | Billing | Separate product subscription; no bundled suite. Checkout, exact prices, trial length, and plan entitlements are not yet approved |
 | Hosting | GitHub + Vercel + Supabase direction; use free tiers where feasible and avoid paid add-ons without approval |
