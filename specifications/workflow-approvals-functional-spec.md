@@ -195,3 +195,15 @@ Rules:
 ## 12. Explicit exclusions until separately approved
 
 No payment execution, payroll processing, legally binding e-signature, accounting ledger, public API, AI approval decisions, complex BPMN engine or multi-tenant enterprise administration is implied by this baseline.
+
+## 14. Authentication, files and data lifecycle — planning baseline
+
+Recommended initial authentication: Supabase Auth email/password, verified email required before workspace access, secure password reset, neutral authentication errors, and protected server routes. MFA is optional for initial development but encouraged; assess mandatory MFA before commercial launch after recovery and usability testing.
+
+Supporting attachments are recommended for v1 because purchase, expense and document review need evidence. Use private storage only, initially allow PDF, JPG/JPEG, PNG, DOCX and XLSX, with a 10 MB per-file limit. Validate size and allowed file type server-side, check access against the parent request's permission rules, and issue authorised short-lived downloads rather than public URLs. File-count and total workspace storage quotas must be defined and enforced before implementation. No executable files or public upload links.
+
+Submitted request records, decisions and security-relevant activity history should remain preserved while the workspace exists. Ordinary users must not modify or erase decision/audit records. Audit entries should not contain passwords, raw invitation tokens, unnecessary sensitive data or attachment contents. Draft deletion, archival and record-level retention need explicit UX and policy rules.
+
+Workspace owner export should provide structured business records and an attachment manifest, with export permissions and event logging. Workspace/account deletion must require confirmation, offer export, revoke access/invitations, and follow a documented deletion and retention schedule. Exact retention periods and legal obligations remain launch decisions. Do not promise instant deletion from provider backups unless verified.
+
+Free-tier backup and recovery capabilities must be verified before accepting customer business data. A documented export and restore test is required; no RPO/RTO or backup guarantee should be advertised without provider verification.
