@@ -153,7 +153,7 @@ Enforce transitions on the server. Update request status, decision record, and a
 | Edit own drafts | Allowed | Allowed | Allowed | If also requester |
 | Approve/reject/return | If assigned or owner-authorised by workflow | Only if assigned | Only if assigned | Assigned stage only |
 | Configure workflows/templates | Allowed | Professional+ | Denied | Denied |
-| Manage tasks | All workspace tasks | Workspace tasks | Own/assigned | Assigned |
+| Manage tasks | All workspace tasks | Only tasks linked to requests they can access, plus their own/assigned tasks | Own/assigned | Assigned or explicitly authorised |
 | View activity/reports | All workspace data | No private request details by role alone | Own/authorised only | Assigned/authorised only |
 | Invite Members | Allowed | Professional+ | Denied | Denied |
 | Invite/promote/demote Admins | Allowed | Denied | Denied | Denied |
