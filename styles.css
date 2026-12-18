@@ -161,3 +161,11 @@ section[id]{scroll-margin-top:96px}
 .family-note>span{font-size:8px;font-weight:700;letter-spacing:.13em;color:var(--muted)}
 .family-note>b{font:600 15px 'Space Grotesk';letter-spacing:-.03em}
 @media(max-width:760px){.family-tags{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin:24px 0 18px}.family-tags>div{min-height:70px}.family-tags>div:last-child{grid-column:span 2}.family-note{align-items:flex-start;flex-direction:column;gap:8px}.family-note>b{font-size:13px}}
+
+
+/* Products page: make the closing product-family statement an accessible destination link. */
+.family-note-link{color:inherit;text-decoration:none;transition:color .2s ease}
+.family-note-link:hover{color:var(--blue)}
+.family-note-link:focus-visible{outline:2px solid var(--blue);outline-offset:5px;border-radius:2px}
+.family-note-link b{font:600 15px 'Space Grotesk';letter-spacing:-.03em}
+@media(max-width:760px){.family-note-link b{font-size:13px}}
