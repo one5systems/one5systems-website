@@ -21,7 +21,7 @@
 | Templates | Basic request templates; deactivate rather than delete when historical references exist |
 | Attachments | Recommended for v1 business use cases; private storage, allowlist and 10 MB/file cap planned, with quota, retention and provider/security verification required before implementation |
 | Notifications | In-app status/activity first; email notification provider and launch scope remain a later decision |
-| Billing | Separate product subscription; no bundled suite. Checkout, exact prices, trial length, and plan entitlements are not yet approved |
+| Billing | Separate product subscription; no bundled suite. Price book and Workflow & Approvals numerical entitlements approved for planning; checkout/provider/legal terms remain open |
 | Hosting | GitHub + Vercel + Supabase direction; use free tiers where feasible and avoid paid add-ons without approval |
 | Data handling | Minimal data collection, private-by-default request visibility, invitation-only membership, no ad-hoc request sharing in v1, export/retention/deletion policy to be decided before customer launch |
 | Release quality | Migrations, automated tests, authorization tests, accessibility checks, and documented release/rollback required |
@@ -121,8 +121,9 @@ Attachments and email delivery should be separate additions if approved. Use add
 - [ ] Validate rollback/recovery and deployment procedure
 
 ### Commercial and launch readiness
-- [ ] Decide free trial duration and conversion behavior
-- [ ] Define prices, plan entitlements, seat limits, and usage limits
+- [x] Record 14-day Professional trial recommendation: no card, no auto-charge; user must actively subscribe; repeat-trial eligibility disclosure remains open
+- [x] Record approved Workflow & Approvals prices, annual prepay and member/workflow/request/stage limits in PRICING_AND_PACKAGES.md
+- [ ] Approve payment provider, subscription state/renewal/cancellation/refund/failure rules and implement billing
 - [ ] Choose checkout and subscription provider only after pricing/launch needs are known
 - [ ] Review privacy policy, terms, refund/cancellation terms, and legal entity details
 - [ ] Define support channel, hours, and any response commitments
