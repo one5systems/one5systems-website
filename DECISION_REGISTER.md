@@ -1,6 +1,6 @@
 # ONE5 Systems — Technical Decision Register
 
-**Status:** Proposed decisions for owner review.  
+**Status:** Mixed: approved product planning decisions, recommended baselines, and open launch/implementation decisions.  
 **Scope:** Shared decisions to make before implementing Workflow & Approvals.  
 **Rule:** Recommendations below are not final approvals. Any choice affecting cost, public promises, data protection, or product scope requires explicit owner approval.
 
@@ -157,7 +157,7 @@ Before billing is built, confirm and approve implementation details:
 - Tax, invoice, refund, cancellation, renewal, failed-payment and grace-period rules.
 - Billing webhook validation and reconciliation.
 
-Do not show unapproved prices or feature limits as confirmed offers on the website.
+Do not present planned prices as an active purchasable offer; public pages must clearly state checkout is not open. Other four products' prices and limits remain unapproved.
 
 ## TDR-15 — Support commitments
 
