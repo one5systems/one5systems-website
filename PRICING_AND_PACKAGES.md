@@ -36,7 +36,7 @@
 
 **Professional adds:** up to three sequential approval stages; configurable form fields; due dates and reminders; CSV report export; expanded filters and reporting.
 
-**Business adds:** up to five sequential approval stages; advanced role/permission controls; approval delegation only if implemented and tested; advanced audit/report filters; higher limits.
+**Business adds:** up to five sequential approval stages; expanded audit history and reporting filters; higher limits. The defined Owner/Admin/Member roles and private-by-default request access remain the role model. Delegated approvals, custom permission matrices and parallel/conditional routing are excluded from v1.
 
 **Enterprise:** negotiated user and volume limits, migration/onboarding only if separately scoped, and additional governance only where implemented.
 
